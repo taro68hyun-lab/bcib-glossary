@@ -1,0 +1,3297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BCIB Project Abbreviation Quiz & Glossary v10.1</title>
+  <style>
+    :root {
+      --bg: #eef3f7;
+      --card: #ffffff;
+      --text: #1f2d3d;
+      --muted: #6b7785;
+      --line: #d9e2ec;
+      --primary: #255f85;
+      --primary-dark: #17435f;
+      --accent: #1f9d55;
+      --wrong: #d64545;
+      --warn: #d9822b;
+      --soft-blue: #e8f3fb;
+      --soft-green: #e6f6ed;
+      --soft-red: #fdecec;
+      --soft-yellow: #fff6df;
+      --shadow: 0 18px 45px rgba(31, 45, 61, 0.14);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(37, 95, 133, 0.14), transparent 28%),
+        radial-gradient(circle at 90% 0%, rgba(31, 157, 85, 0.12), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Meiryo", "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(980px, calc(100% - 28px));
+      margin: 24px auto;
+    }
+
+    .app {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    header {
+      padding: 24px 28px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(22px, 3.5vw, 34px);
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .top-actions {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button, .button-like {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text);
+      background: #edf2f7;
+      transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease, border 0.12s ease;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(31, 45, 61, 0.12);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ghost {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.24);
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    main {
+      padding: 26px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .section-title {
+      margin: 4px 0 12px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .select-card {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 82px;
+    }
+
+    .select-card.active {
+      background: var(--soft-blue);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 2px rgba(37, 95, 133, 0.16);
+    }
+
+    .select-card strong {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .select-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .start-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: white;
+      min-width: 180px;
+    }
+
+    .danger-btn { background: var(--soft-red); color: var(--wrong); }
+    .success-btn { background: var(--accent); color: white; }
+    .warn-btn { background: var(--soft-yellow); color: #7c4d00; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 0;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 10px;
+    }
+
+    .stat .label { font-size: 11px; color: rgba(255,255,255,0.72); display: block; }
+    .stat .value { font-size: 18px; font-weight: 900; display: block; margin-top: 2px; }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 10px;
+      background: #dde7ef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      padding: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-weight: 900;
+      background: #edf2f7;
+      color: var(--muted);
+    }
+
+    .badge.blue { background: var(--soft-blue); color: var(--primary); }
+    .badge.green { background: var(--soft-green); color: var(--accent); }
+    .badge.yellow { background: var(--soft-yellow); color: #875a00; }
+
+    .question-main {
+      text-align: center;
+      padding: 12px 0 20px;
+    }
+
+    .question-main .lead {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .acronym {
+      font-size: clamp(38px, 9vw, 68px);
+      font-weight: 950;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      line-height: 1.1;
+      word-break: keep-all;
+    }
+
+    .sub-question {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .sub-question.context-example {
+      width: min(720px, 100%);
+      margin: 16px auto 0;
+      padding: 14px 16px;
+      border: 1px solid rgba(37, 95, 133, 0.20);
+      border-radius: 14px;
+      background: var(--soft-blue);
+      text-align: left;
+    }
+
+    .context-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.02em;
+    }
+
+    .context-sentence {
+      display: block;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .answer-btn {
+      min-height: 64px;
+      text-align: left;
+      background: #f7fafc;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      line-height: 1.35;
+      white-space: normal;
+    }
+
+    .answer-btn .num {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #e2e8f0;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .answer-btn.correct { background: var(--soft-green); border-color: var(--accent); color: #125c32; }
+    .answer-btn.wrong { background: var(--soft-red); border-color: var(--wrong); color: #8a2222; }
+
+    .typing-area {
+      display: none;
+      gap: 10px;
+    }
+
+    .typing-area.active {
+      display: grid;
+      grid-template-columns: 1fr auto;
+    }
+
+    .typing-area input {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      outline: none;
+      font-family: inherit;
+      min-width: 0;
+    }
+
+    .typing-area input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 95, 133, 0.12);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .hint.warning {
+      background: var(--soft-yellow);
+      border: 1px solid #f3dfac;
+      color: #7a5200;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+    }
+
+    .hint .hint-title {
+      display: block;
+      margin-bottom: 3px;
+      color: #6b4700;
+      font-weight: 950;
+    }
+
+    .feedback-panel {
+      display: none;
+      margin-top: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .feedback-panel.active { display: block; }
+
+    .feedback-head {
+      padding: 14px 16px;
+      font-weight: 950;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .feedback-head.ok { background: var(--soft-green); color: #125c32; }
+    .feedback-head.no { background: var(--soft-red); color: #8a2222; }
+
+    .feedback-body {
+      padding: 16px;
+      background: #fff;
+      display: grid;
+      gap: 10px;
+    }
+
+    .answer-info {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 14px;
+    }
+
+    .answer-info .key {
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .answer-info .val {
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .answer-info .val.example {
+      color: var(--primary);
+      font-style: italic;
+      font-weight: 900;
+    }
+
+    .answer-info .val.usage-note {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .feedback-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .result-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .result-score {
+      background: var(--soft-blue);
+      border: 1px solid rgba(37, 95, 133, 0.2);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .result-score .big {
+      font-size: 60px;
+      font-weight: 950;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .result-score p { color: var(--muted); font-weight: 800; line-height: 1.5; }
+
+    .wrong-list, .study-list {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .list-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 950;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-body {
+      max-height: 380px;
+      overflow: auto;
+      padding: 8px;
+    }
+
+    .term-row {
+      padding: 12px;
+      border-radius: 14px;
+      display: grid;
+      gap: 4px;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .term-row:last-child { border-bottom: 0; }
+    .term-row:hover { background: #f8fafc; }
+
+    .term-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .term-a { font-size: 18px; font-weight: 950; color: var(--primary); }
+    .term-cat { font-size: 11px; color: var(--muted); font-weight: 800; }
+    .term-f { font-size: 13px; font-weight: 900; line-height: 1.4; }
+    .term-kj { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .search-box {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-weight: 800;
+      padding: 30px 12px;
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      margin-top: 14px;
+    }
+
+
+
+    /* Glossary v9 */
+    .glossary-intro {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .glossary-search-wrap {
+      position: relative;
+      margin: 14px 0 16px;
+    }
+
+    .glossary-search {
+      width: 100%;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px 16px 48px;
+      font-size: 17px;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .glossary-search:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 95, 133, 0.12);
+    }
+
+    .glossary-search-icon {
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-size: 21px;
+      pointer-events: none;
+    }
+
+    .glossary-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .glossary-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .glossary-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+      font-size: 14px;
+      font-weight: 950;
+    }
+
+    .glossary-suggestions {
+      max-height: 520px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .glossary-candidate {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      display: grid;
+      gap: 4px;
+      box-shadow: none;
+    }
+
+    .glossary-candidate:hover,
+    .glossary-candidate.active {
+      border-color: rgba(37, 95, 133, 0.28);
+      background: var(--soft-blue);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .glossary-candidate-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .glossary-candidate-a {
+      font-size: 18px;
+      font-weight: 950;
+      color: var(--primary);
+    }
+
+    .glossary-candidate-cat {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .glossary-candidate-f {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 850;
+      line-height: 1.35;
+    }
+
+    .glossary-candidate-k {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .glossary-detail {
+      min-height: 334px;
+      padding: 22px;
+    }
+
+    .glossary-detail-empty {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.65;
+      padding: 28px;
+    }
+
+    .glossary-term-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .glossary-term-a {
+      margin: 0;
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      font-weight: 950;
+    }
+
+    .glossary-term-category {
+      background: var(--soft-blue);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .glossary-term-tags {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .glossary-scope {
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+      background: var(--soft-green);
+      color: #17663a;
+    }
+
+    .glossary-scope.reference {
+      background: var(--soft-yellow);
+      color: #7a5200;
+    }
+
+    .glossary-data {
+      display: grid;
+      gap: 13px;
+      margin-top: 18px;
+    }
+
+    .glossary-data-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .glossary-data-key {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 950;
+      padding-top: 2px;
+    }
+
+    .glossary-data-value {
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    .glossary-example {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 15px;
+      background: var(--soft-green);
+      border: 1px solid rgba(31, 157, 85, 0.2);
+    }
+
+    .glossary-example-label {
+      color: #17663a;
+      font-size: 12px;
+      font-weight: 950;
+      margin-bottom: 7px;
+    }
+
+    .glossary-example-text {
+      color: #174b2b;
+      font-size: 15px;
+      line-height: 1.55;
+      font-weight: 850;
+      font-style: italic;
+    }
+
+    .glossary-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.55;
+    }
+
+    .glossary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .glossary-actions button {
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .glossary-manager {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .glossary-manager summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 15px 16px;
+      font-weight: 950;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .glossary-manager summary::-webkit-details-marker { display: none; }
+    .glossary-manager summary::after {
+      content: "＋";
+      color: var(--primary);
+      font-size: 19px;
+      line-height: 1;
+    }
+    .glossary-manager[open] summary::after { content: "−"; }
+
+    .glossary-manager-body {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .glossary-manager-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .term-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .term-form-grid .wide { grid-column: 1 / -1; }
+
+    .term-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .term-field label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 950;
+    }
+
+    .term-field input,
+    .term-field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      resize: vertical;
+      min-height: 42px;
+    }
+
+    .term-field textarea { min-height: 78px; }
+
+    .term-field input:focus,
+    .term-field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 95, 133, 0.10);
+    }
+
+    .term-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .manager-secondary {
+      background: #edf2f7;
+      color: var(--text);
+    }
+
+    @media (max-width: 760px) {
+      .glossary-layout { grid-template-columns: 1fr; }
+      .glossary-suggestions { max-height: 270px; }
+      .glossary-detail { min-height: 0; padding: 18px; }
+      .glossary-data-row { grid-template-columns: 1fr; gap: 3px; }
+      .term-form-grid { grid-template-columns: 1fr; }
+      .term-form-grid .wide { grid-column: auto; }
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100%, calc(100% - 16px)); margin: 8px auto; }
+      main { padding: 18px; }
+      header { padding: 22px 18px; }
+      .header-top { flex-direction: column; gap: 12px; margin-bottom: 10px; }
+      .top-actions { width: 100%; justify-content: flex-start; }
+      .grid.two, .grid.three, .grid.four, .answers, .result-layout, .stats-row { grid-template-columns: 1fr; }
+      .typing-area.active { grid-template-columns: 1fr; }
+      .answer-info { grid-template-columns: 1fr; gap: 2px; }
+      .quiz-top { align-items: stretch; flex-direction: column; }
+      .primary-btn { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="app">
+      <header>
+        <div class="header-top">
+          <h1>BCIB Project Abbreviation Quiz &amp; Glossary v10.1</h1>
+          <div class="top-actions">
+            <button class="ghost" onclick="goHome()">HOME</button>
+            <button class="ghost" onclick="showGlossary()">용어집</button>
+            <button class="ghost" onclick="startWrongReview()">오답 복습</button>
+          </div>
+        </div>
+        <p>약자는 <b>Full Form</b>과 <b>한국어 의미</b>를 함께 학습합니다. Full Form 선택형은 이니셜만 보고 맞출 수 있어 제외하고, Full Form은 직접 입력하게 했습니다. 정답 확인 후 실제 업무용 영어 예문을 함께 표시합니다. 용어집에서는 부분 약자 검색, 검색 별칭, 용어집 전용 표현 및 직접 용어 추가도 가능합니다.</p>
+        <div class="stats-row">
+          <div class="stat"><span class="label">총 용어</span><span class="value" id="stat-total">0</span></div>
+          <div class="stat"><span class="label">카테고리</span><span class="value" id="stat-cats">0</span></div>
+          <div class="stat"><span class="label">저장된 오답</span><span class="value" id="stat-wrong">0</span></div>
+          <div class="stat"><span class="label">현재 모드</span><span class="value" id="stat-mode">혼합</span></div>
+        </div>
+      </header>
+
+      <main>
+        <section id="home-screen" class="screen active">
+          <div class="section-title">1. 출제 범위</div>
+          <div id="category-grid" class="grid three"></div>
+
+          <div class="section-title" style="margin-top:24px;">2. 문제 유형</div>
+          <div id="mode-grid" class="grid three">
+            <button class="select-card active" data-mode="mixed" onclick="selectMode('mixed')">
+              <strong>혼합 실전</strong>
+              <span>의미 선택 + Full Form 입력 + 의미 입력을 섞어서 출제</span>
+            </button>
+            <button class="select-card" data-mode="choice" onclick="selectMode('choice')">
+              <strong>4지선다 중심</strong>
+              <span>약자 → 의미 선택만 출제. Full Form 선택형은 제외</span>
+            </button>
+            <button class="select-card" data-mode="typing" onclick="selectMode('typing')">
+              <strong>주관식 집중</strong>
+              <span>Full Form과 한국어 의미를 직접 입력</span>
+            </button>
+          </div>
+
+          <div class="section-title" style="margin-top:24px;">3. 문제 수</div>
+          <div id="count-grid" class="grid four">
+            <button class="select-card" data-count="10" onclick="selectCount(10)"><strong>10문제</strong><span>가볍게 복습</span></button>
+            <button class="select-card active" data-count="20" onclick="selectCount(20)"><strong>20문제</strong><span>기본 추천</span></button>
+            <button class="select-card" data-count="30" onclick="selectCount(30)"><strong>30문제</strong><span>조금 길게</span></button>
+            <button class="select-card" data-count="all" onclick="selectCount('all')"><strong>전체</strong><span>선택 범위 전체</span></button>
+          </div>
+
+          <div class="start-row">
+            <button class="primary-btn" onclick="startQuiz()">퀴즈 시작</button>
+            <button class="warn-btn" onclick="startWrongReview()">오답만 풀기</button>
+            <button onclick="showGlossary()">용어집 열기</button>
+            <button class="danger-btn" onclick="clearWrongNotes()">오답 기록 삭제</button>
+          </div>
+
+          <p class="footer-note">입력형 문제는 대소문자, 띄어쓰기, 하이픈, 슬래시 차이를 비교적 느슨하게 처리합니다. 난이도 유지를 위해 문제 화면에는 불필요한 Full Form을 먼저 표시하지 않습니다. <b>Full Form 4지선다</b>는 선택지의 대문자 이니셜만 보고 맞출 수 있어 제외했습니다. 주관식 문제에는 약자의 뜻을 추론할 수 있는 <b>빈칸 문맥 예문</b>이 함께 표시됩니다. 오답은 2회까지 바로 틀린 것으로 처리하지 않고, 문맥 힌트 → 철자/뜻 패턴 힌트 순서로 제공합니다.</p>
+        </section>
+
+        <section id="quiz-screen" class="screen">
+          <div class="quiz-top">
+            <div class="progress-wrap">
+              <div class="progress-label"><span id="progress-text">문제 1 / 20</span><span id="score-text">정답 0</span></div>
+              <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+            </div>
+            <button onclick="finishQuizEarly()">종료하고 결과 보기</button>
+          </div>
+
+          <div class="question-card">
+            <div class="badge-row">
+              <span class="badge blue" id="badge-category">카테고리</span>
+              <span class="badge green" id="badge-type">문제 유형</span>
+              <span class="badge yellow" id="badge-keyboard">Enter / 1–4 · 오답 2회까지 힌트</span>
+            </div>
+
+            <div class="question-main">
+              <div class="lead" id="question-lead">다음 약자의 의미를 고르세요.</div>
+              <div class="acronym" id="question-acronym">MS</div>
+              <div class="sub-question" id="sub-question"></div>
+            </div>
+
+            <div id="choice-area" class="answers"></div>
+
+            <div id="typing-area" class="typing-area">
+              <input id="typed-answer" type="text" autocomplete="off" placeholder="답을 입력하세요" />
+              <button class="primary-btn" onclick="submitTypedAnswer()">채점</button>
+            </div>
+            <div class="hint" id="typing-hint"></div>
+
+            <div id="feedback-panel" class="feedback-panel">
+              <div id="feedback-head" class="feedback-head ok">
+                <span id="feedback-title">정답입니다.</span>
+                <span id="feedback-small"></span>
+              </div>
+              <div class="feedback-body">
+                <div class="answer-info"><div class="key">Abbreviation</div><div class="val" id="info-a"></div></div>
+                <div class="answer-info"><div class="key">Full Form</div><div class="val" id="info-f"></div></div>
+                <div class="answer-info"><div class="key">Korean</div><div class="val" id="info-k"></div></div>
+                <div class="answer-info"><div class="key">Japanese</div><div class="val" id="info-j"></div></div>
+                <div class="answer-info"><div class="key">Example</div><div class="val example" id="info-ex"></div></div>
+                <div class="answer-info"><div class="key">Usage Note</div><div class="val usage-note" id="info-use"></div></div>
+                <div class="answer-info" id="your-answer-row"><div class="key">Your answer</div><div class="val" id="info-your"></div></div>
+                <div class="feedback-actions">
+                  <button class="primary-btn" onclick="nextQuestion()">다음 문제</button>
+                  <button onclick="markCurrentForReview()">이 용어 오답노트에 저장</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="result-screen" class="screen">
+          <div class="result-layout">
+            <div class="result-score">
+              <div class="big" id="result-score-big">0%</div>
+              <p id="result-summary">결과 요약</p>
+              <div class="start-row" style="justify-content:center;">
+                <button class="primary-btn" onclick="startQuiz()">같은 설정으로 다시 풀기</button>
+                <button onclick="goHome()">처음으로</button>
+              </div>
+            </div>
+            <div class="wrong-list">
+              <div class="list-head"><span>이번 회차 오답</span><button onclick="startSessionWrongReview()">이번 오답만 다시 풀기</button></div>
+              <div class="list-body" id="session-wrong-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="glossary-screen" class="screen">
+          <div class="quiz-top">
+            <div>
+              <div class="section-title" style="margin:0;">BCIB 용어집</div>
+              <p class="glossary-intro">약자, Full Form, 한국어 또는 일본어로 검색할 수 있습니다. <b>AB · DB · AD</b>처럼 일부 문자만 입력해도 관련 후보를 먼저 표시합니다. <b>PTI → PIT, CTI → CIT, Coordi. → Coord.</b> 같은 기존 표기도 검색됩니다.</p>
+            </div>
+            <button onclick="goHome()">처음으로</button>
+          </div>
+
+          <div class="glossary-search-wrap">
+            <span class="glossary-search-icon">⌕</span>
+            <input id="glossary-query" class="glossary-search" type="search" autocomplete="off"
+              placeholder="예: ADB, AB, CTI, Coordi., Development Bank"
+              oninput="renderGlossary()" />
+          </div>
+
+          <div class="glossary-layout">
+            <div class="glossary-panel">
+              <div class="glossary-panel-head">
+                <span id="glossary-count">전체 용어</span>
+                <span style="font-size:11px; color:var(--muted);">후보를 선택하세요</span>
+              </div>
+              <div id="glossary-suggestions" class="glossary-suggestions"></div>
+            </div>
+
+            <div class="glossary-panel">
+              <div id="glossary-detail" class="glossary-detail"></div>
+            </div>
+          </div>
+
+          <details class="glossary-manager">
+            <summary>새 용어 추가 및 데이터 관리</summary>
+            <div class="glossary-manager-body">
+              <p class="glossary-manager-note">새로 추가한 용어는 현재 브라우저에 저장됩니다. 휴대폰과 PC에서 같은 목록을 사용하려면 <b>내보내기</b> 후 다른 기기에서 <b>불러오기</b>를 사용하세요. 기본 탑재 용어는 삭제되지 않습니다.</p>
+
+              <div class="term-form-grid">
+                <div class="term-field">
+                  <label for="new-term-a">약자 / 용어 <span style="color:var(--wrong);">*</span></label>
+                  <input id="new-term-a" type="text" placeholder="예: ABC" />
+                </div>
+                <div class="term-field">
+                  <label for="new-term-cat">카테고리</label>
+                  <input id="new-term-cat" type="text" placeholder="예: 환경/사회" value="사용자 추가" />
+                </div>
+                <div class="term-field wide">
+                  <label for="new-term-f">Full Form (영문) <span style="color:var(--wrong);">*</span></label>
+                  <input id="new-term-f" type="text" placeholder="예: Example Business Committee" />
+                </div>
+                <div class="term-field">
+                  <label for="new-term-k">한국어 의미 <span style="color:var(--wrong);">*</span></label>
+                  <input id="new-term-k" type="text" placeholder="예: 예시 사업 위원회" />
+                </div>
+                <div class="term-field">
+                  <label for="new-term-j">일본어 의미 <span style="color:var(--wrong);">*</span></label>
+                  <input id="new-term-j" type="text" placeholder="例：事業委員会" />
+                </div>
+                <div class="term-field wide">
+                  <label for="new-term-example">업무용 영문 예문</label>
+                  <textarea id="new-term-example" placeholder="예: Please refer to the ABC requirements before submission."></textarea>
+                </div>
+                <div class="term-field wide">
+                  <label for="new-term-note">사용 상황 / 메모</label>
+                  <textarea id="new-term-note" placeholder="언제 사용되는 용어인지 짧게 정리하세요."></textarea>
+                </div>
+              </div>
+
+              <div class="term-form-actions">
+                <button class="primary-btn" onclick="saveGlossaryTerm()">용어 저장</button>
+                <button class="manager-secondary" onclick="clearGlossaryForm()">입력 초기화</button>
+                <button class="manager-secondary" onclick="exportCustomTerms()">내 추가 용어 내보내기</button>
+                <label class="button-like manager-secondary" for="custom-term-import">내 추가 용어 불러오기</label>
+                <input id="custom-term-import" type="file" accept=".json,application/json" style="display:none" onchange="importCustomTerms(event)" />
+              </div>
+            </div>
+          </details>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const masterData = [
+      { cat: '기관/은행', a: 'BCIB', f: 'Bataan-Cavite Interlink Bridge', k: '바탄-카비테 인터링크 교량', j: 'バターン・カビテ連絡橋', fAliases: ['Bataan Cavite Interlink Bridge'], kAliases: ['바탄 카비테 인터링크 브리지', '바탄 카비테 연결교량'] },
+      { cat: '기관/은행', a: 'DPWH', f: 'Department of Public Works and Highways', k: '필리핀 공공사업도로부', j: '公共事業道路省', kAliases: ['공공사업도로부', '필리핀 공공사업 및 고속도로부'] },
+      { cat: '기관/은행', a: 'ADB', f: 'Asian Development Bank', k: '아시아개발은행', j: 'アジア開発銀行' },
+      { cat: '기관/은행', a: 'AIIB', f: 'Asian Infrastructure Investment Bank', k: '아시아인프라투자은행', j: 'アジアインフラ投資銀行' },
+      { cat: '기관/은행', a: 'JICA', f: 'Japan International Cooperation Agency', k: '일본국제협력기구', j: '国際協力機構', kAliases: ['자이카'] },
+      { cat: '기관/은행', a: 'KOICA', f: 'Korea International Cooperation Agency', k: '한국국제협력단', j: '韓国国際協力団', kAliases: ['코이카'] },
+      { cat: '기관/은행', a: 'EDCF', f: 'Economic Development Cooperation Fund', k: '대외경제협력기금', j: '対外経済協力基金' },
+      { cat: '기관/은행', a: 'DENR', f: 'Department of Environment and Natural Resources', k: '환경천연자원부', j: '環境天然資源省' },
+      { cat: '기관/은행', a: 'PNR', f: 'Philippine National Railways', k: '필리핀 국철', j: 'フィリピン国鉄', kAliases: ['필리핀국철'] },
+      { cat: '기관/은행', a: 'NHA', f: 'National Housing Authority', k: '국가주택청', j: '国家住宅庁' },
+      { cat: '기관/은행', a: 'DOJ', f: 'Department of Justice', k: '법무부', j: '司法省 / 法務省', kAliases: ['사법부'] },
+      { cat: '기관/은행', a: 'RMC', f: 'Roads Management Cluster', k: '도로 관리 클러스터', j: '道路管理クラスター' },
+      { cat: '기관/은행', a: 'CSC', f: 'Construction Supervision Consultant', k: '시공감리 컨설턴트', j: '施工監理コンサルタント', kAliases: ['건설사업관리기술인', '감리', '건설감리 컨설턴트'] },
+      { cat: '기관/은행', a: 'PMC', f: 'Project Management Consultant', k: '사업관리 컨설턴트', j: 'プロジェクト管理コンサルタント', kAliases: ['사업관리 총괄'] },
+      { cat: '기관/은행', a: 'ESDC', f: 'Engineering Support During Construction', k: '시공 중 설계 지원', j: '施工中設計支援' },
+
+      { cat: '계약/정산', a: 'FIDIC', f: 'International Federation of Consulting Engineers', k: '국제 컨설팅 엔지니어 협회', j: '国際コンサルティングエンジニア連盟' },
+      { cat: '계약/정산', a: 'DED', f: 'Detailed Engineering Design', k: '상세설계', j: '詳細設計' },
+      { cat: '계약/정산', a: 'IFB', f: 'Invitation for Bids', k: '입찰공고', j: '入札公告' },
+      { cat: '계약/정산', a: 'NOA', f: 'Notice of Award', k: '낙찰통지서', j: '落札通知' },
+      { cat: '계약/정산', a: 'NTP', f: 'Notice to Proceed', k: '착수지시', j: '着工指示', kAliases: ['착수 지시', '업무 착수 지시'] },
+      { cat: '계약/정산', a: 'BOQ', f: 'Bill of Quantities', k: '물량내역서', j: '数量明細書', kAliases: ['수량내역서'] },
+      { cat: '계약/정산', a: 'VO', f: 'Variation Order', k: '설계/계약변경 지시', j: '設計・契約変更指示', kAliases: ['변경지시', '설계변경 지시', '계약변경 지시'] },
+      { cat: '계약/정산', a: 'CO', f: 'Change Order', k: '계약변경 지시', j: '変更指示', kAliases: ['변경지시'] },
+      { cat: '계약/정산', a: 'EOT', f: 'Extension of Time', k: '공기 연장', j: '工期延長', kAliases: ['공기연장'] },
+      { cat: '계약/정산', a: 'LD', f: 'Liquidated Damages', k: '지체상금', j: '遅延損害金', kAliases: ['지연손해금'] },
+      { cat: '계약/정산', a: 'Claim', f: 'Claim', k: '추가비용 또는 공기 요청', j: 'クレーム / 請求', kAliases: ['클레임', '추가비용/공기 요청', '추가 비용 또는 공기 요청'] },
+      { cat: '계약/정산', a: 'Dispute', f: 'Dispute', k: '분쟁', j: '紛争' },
+      { cat: '계약/정산', a: 'IPC', f: 'Interim Payment Certificate', k: '기성지급 증명서', j: '中間支払証明書', kAliases: ['기성성적서', '중간지급증명서'] },
+      { cat: '계약/정산', a: 'MPR', f: 'Monthly Progress Report', k: '월간 공정 보고서', j: '月次進捗報告書', kAliases: ['월간 진도 보고서'] },
+      { cat: '계약/정산', a: 'SOW', f: 'Scope of Work', k: '업무범위', j: '業務範囲', kAliases: ['작업범위'] },
+      { cat: '계약/정산', a: 'TOR', f: 'Terms of Reference', k: '과업지시서', j: '業務指示書', kAliases: ['용역수행지침', '업무지시서'] },
+      { cat: '계약/정산', a: 'Contract Agreement', f: 'Contract Agreement', k: '계약서', j: '契約合意書' },
+      { cat: '계약/정산', a: 'GC', f: 'General Conditions', k: '일반조건', j: '一般契約条件' },
+      { cat: '계약/정산', a: 'PC', f: 'Particular Conditions', k: '특수조건', j: '個別契約条件', kAliases: ['개별계약조건'] },
+      { cat: '계약/정산', a: 'Advance Payment', f: 'Advance Payment', k: '선금', j: '前払金' },
+      { cat: '계약/정산', a: 'Performance Security', f: 'Performance Security', k: '계약이행보증', j: '履行保証', fAliases: ['Performance Bond', 'Performance Security Bond'], kAliases: ['이행보증'] },
+      { cat: '계약/정산', a: 'Addendum', f: 'Addendum', k: '추가 조항 / 부록', j: '追補', kAliases: ['계약 추가 조항', '부록', '추보'] },
+      { cat: '계약/정산', a: 'Insurance Certificate', f: 'Insurance Certificate', k: '보험증서', j: '保険証券' },
+
+      { cat: '시공/현장', a: 'IFC', f: 'Issued for Construction', k: '시공용 발행도면', j: '施工用発行図面', kAliases: ['시공용 도면', '시공용 발행 도면'] },
+      { cat: '시공/현장', a: 'RFI', f: 'Request for Information', k: '질의서', j: '情報照会依頼', kAliases: ['정보요청서', '정보 요청서'] },
+      { cat: '시공/현장', a: 'NCR', f: 'Non-Conformance Report', k: '부적합 보고서', j: '不適合報告書', fAliases: ['Nonconformance Report', 'Non Conformance Report'] },
+      { cat: '시공/현장', a: 'ITP', f: 'Inspection and Test Plan', k: '검사 및 시험 계획서', j: '検査試験計画書', kAliases: ['검사시험계획서'] },
+      { cat: '시공/현장', a: 'MS', f: 'Method Statement', k: '시공방법서', j: '施工要領書', kAliases: ['시공 방법서', '작업방법서', '작업 방법서'] },
+      { cat: '시공/현장', a: 'PPE', f: 'Personal Protective Equipment', k: '개인보호구', j: '個人用保護具', kAliases: ['개인 보호구'] },
+      { cat: '시공/현장', a: 'HSE', f: 'Health, Safety, and Environment', k: '보건·안전·환경 관리', j: '安全衛生環境管理', fAliases: ['Health Safety and Environment'], kAliases: ['보건 안전 환경', '안전보건환경', '보건 안전 환경 관리'] },
+      { cat: '시공/현장', a: 'QA/QC', f: 'Quality Assurance / Quality Control', k: '품질보증 및 품질관리', j: '品質保証／品質管理', fAliases: ['Quality Assurance and Quality Control'], kAliases: ['품질 보증 및 품질 관리'] },
+      { cat: '시공/현장', a: 'Shop Drawing', f: 'Shop Drawing', k: '시공상세도', j: '施工図', kAliases: ['시공 상세도'] },
+      { cat: '시공/현장', a: 'MIR', f: 'Material Inspection Request', k: '자재 검사 요청', j: '材料検査依頼', kAliases: ['자재검사요청서', '자재 검사 요청서'] },
+      { cat: '시공/현장', a: 'WIR', f: 'Work Inspection Request', k: '작업 검사 요청', j: '作業検査依頼', kAliases: ['작업검사요청서', '작업 검사 요청서'] },
+      { cat: '시공/현장', a: 'Punch List', f: 'Punch List', k: '미비사항 목록', j: 'パンチリスト', kAliases: ['잔여작업 목록', '하자 목록'] },
+      { cat: '시공/현장', a: 'EIA', f: 'Environmental Impact Assessment', k: '환경영향평가', j: '環境影響評価' },
+      { cat: '시공/현장', a: 'ECC', f: 'Environmental Compliance Certificate', k: '환경준수증명서', j: '環境適合証明書', kAliases: ['환경 준수 증명서'] },
+      { cat: '시공/현장', a: 'CSHP', f: 'Construction Safety and Health Program', k: '건설안전보건 프로그램', j: '建設安全衛生プログラム' },
+      { cat: '시공/현장', a: 'TBM', f: 'Toolbox Meeting', k: '작업 전 안전 미팅', j: 'ツールボックスミーティング / KY活動', kAliases: ['툴박스 미팅', '안전 미팅'] },
+      { cat: '시공/현장', a: 'Site Instruction', f: 'Site Instruction', k: '현장지시', j: '現場指示', kAliases: ['현장 지시'] },
+
+      { cat: '행정/관리', a: 'Admin.', f: 'Administrative', k: '행정 / 관리', j: '管理／総務', fAliases: ['Administration'], kAliases: ['행정', '관리', '총무'] },
+      { cat: '행정/관리', a: 'Comm.', f: 'Communication', k: '커뮤니케이션 / 통신', j: 'コミュニケーション／通信', kAliases: ['커뮤니케이션', '통신'] },
+      { cat: '행정/관리', a: 'Deliverables', f: 'Project Deliverables', k: '산출물', j: '成果物' },
+      { cat: '행정/관리', a: 'Milestone', f: 'Project Milestone', k: '주요 공정 단계', j: '主要工程 / マイルストーン', kAliases: ['마일스톤', '주요 단계'] },
+      { cat: '행정/관리', a: 'Man-month', f: 'Man-month', k: '공수 / 인월', j: 'マンマンス', fAliases: ['MM'], kAliases: ['공수', '인월'] },
+      { cat: '행정/관리', a: 'S-Curve', f: 'Progress S-Curve', k: '공정률 곡선', j: 'Sカーブ' },
+      { cat: '행정/관리', a: 'Baseline Schedule', f: 'Baseline Schedule', k: '기준 공정표', j: 'ベースライン工程表' },
+      { cat: '행정/관리', a: 'Master Schedule', f: 'Master Schedule', k: '주요공정표', j: 'マスター工程表', kAliases: ['마스터 공정표'] },
+      { cat: '행정/관리', a: 'Compliance', f: 'Compliance', k: '준수 / 적합 여부', j: '遵守／適合', kAliases: ['준수', '적합'] },
+      { cat: '행정/관리', a: 'Interface', f: 'Interface', k: '업무 접점', j: 'インターフェース', kAliases: ['연계', '접점'] },
+      { cat: '행정/관리', a: 'Overlap', f: 'Overlap', k: '업무중복', j: '重複', kAliases: ['업무 중복', '중복'] },
+      { cat: '행정/관리', a: 'Reporting Line', f: 'Reporting Line', k: '보고체계', j: '報告系統', kAliases: ['보고 체계'] },
+      { cat: '행정/관리', a: 'Staff Deployment Plan', f: 'Staff Deployment Plan', k: '인력투입계획', j: '人員配置計画', kAliases: ['인력 투입 계획', '인원 배치 계획'] },
+      { cat: '행정/관리', a: 'Key Personnel', f: 'Key Personnel', k: '핵심인력', j: '主要要員', kAliases: ['핵심 인력', '주요인력'] },
+
+      { cat: '기타', a: 'TIN', f: 'Tax Identification Number', k: '납세자번호', j: '納税者番号', kAliases: ['세금 식별 번호'] },
+      { cat: '기타', a: 'PIT', f: 'Personal Income Tax', k: '개인소득세', j: '個人所得税' },
+      { cat: '기타', a: 'VAT', f: 'Value Added Tax', k: '부가가치세', j: '付加価値税' },
+      { cat: '기타', a: 'EWT', f: 'Expanded Withholding Tax', k: '확대 원천징수세', j: '拡大源泉徴収税', kAliases: ['원천징수세'] },
+      { cat: '기타', a: 'CRE', f: 'Chief Resident Engineer', k: '수석 상주 감리원', j: '主席駐在エンジニア', kAliases: ['수석 상주 엔지니어'] },
+      { cat: '기타', a: 'RE', f: 'Resident Engineer', k: '상주 감리원', j: '駐在エンジニア', kAliases: ['상주 엔지니어'] },
+      { cat: '기타', a: 'DRE', f: 'Deputy Resident Engineer', k: '부상주 감리원', j: '副駐在エンジニア', kAliases: ['부상주 엔지니어'] },
+      { cat: '기타', a: 'DTL', f: 'Deputy Team Leader', k: '부팀장', j: '副チームリーダー' },
+      { cat: '기타', a: 'TL', f: 'Team Leader', k: '팀장', j: 'チームリーダー' },
+      { cat: '기타', a: 'PC', f: 'Project Coordinator', k: '프로젝트 코디네이터', j: 'プロジェクトコーディネーター', kAliases: ['프로젝트 조정자'] },
+      { cat: '기타', a: 'NE', f: 'National Expert', k: '국내 전문가 / 현지 전문가', j: 'ナショナルエキスパート' },
+      { cat: '기타', a: 'NSS', f: 'National Support Staff', k: '현지 지원 직원', j: 'ナショナルサポートスタッフ', kAliases: ['로컬 지원 직원'] },
+      { cat: '기타', a: 'GAD', f: 'Gender and Development', k: '젠더와 개발', j: 'ジェンダーと開発' },
+      { cat: '기타', a: 'O&M', f: 'Operation and Maintenance', k: '운영 및 유지보수', j: '運営・保守', fAliases: ['Operation & Maintenance'], kAliases: ['운영 유지보수'] },
+      { cat: '기타', a: 'Foundation', f: 'Foundation', k: '기초', j: '基礎' },
+      { cat: '기타', a: 'Structure', f: 'Structure', k: '구조물', j: '構造物' }
+    ];
+
+    // v8: Terms added for the searchable project glossary.
+    const glossarySeedTerms = [
+      {
+            "cat": "기관/은행",
+            "a": "UPMO",
+            "f": "Unified Project Management Office",
+            "k": "DPWH 산하 통합 프로젝트 관리실",
+            "j": "DPWH傘下の統合プロジェクト管理室",
+            "example": "The UPMO requested an updated status report for the project.",
+            "usageNote": "DPWH 내부에서 여러 대형 사업을 통합적으로 관리·조정하는 조직을 가리킬 때 사용합니다."
+      },
+      {
+            "cat": "설계/인허가",
+            "a": "FED",
+            "f": "Final Engineering Design",
+            "k": "최종 엔지니어링 설계 / 최종설계",
+            "j": "最終エンジニアリング設計 / 最終設計",
+            "kAliases": [
+                  "최종 설계",
+                  "최종엔지니어링설계"
+            ],
+            "example": "The technical response addresses the discrepancy between the FED and the DED.",
+            "usageNote": "FED와 DED 간 도면, 수량 또는 설계기준의 불일치를 검토·회신하는 문맥에서 사용합니다."
+      },
+      {
+            "cat": "설계/인허가",
+            "a": "PTE",
+            "f": "Permit to Enter",
+            "k": "출입 허가 / 진입 허가",
+            "j": "立入許可 / 進入許可",
+            "example": "The contractor must obtain a PTE before entering the restricted area.",
+            "usageNote": "제한구역, 사유지 또는 특정 현장에 들어가기 전 필요한 출입 허가를 말합니다."
+      },
+      {
+            "cat": "설계/인허가",
+            "a": "ROA",
+            "f": "Right of Access",
+            "k": "현장 접근권 / 출입권",
+            "j": "現場アクセス権 / 立入権",
+            "example": "The works cannot proceed until the ROA is secured.",
+            "usageNote": "공사구간이나 부지에 합법적으로 접근할 수 있는 권리가 확보되었는지 말할 때 사용합니다."
+      },
+      {
+            "cat": "설계/인허가",
+            "a": "ROWA",
+            "f": "Right-of-Way Acquisition",
+            "k": "용지 확보 / 통행권 확보",
+            "j": "用地取得 / 通行権取得",
+            "example": "ROWA is still ongoing for several affected properties.",
+            "usageNote": "도로·교량 공사에 필요한 토지 또는 통행권을 확보하는 절차를 말합니다."
+      },
+      {
+            "cat": "시공/현장",
+            "a": "RCP",
+            "f": "Reinforced Concrete Pipe",
+            "k": "철근콘크리트관",
+            "j": "鉄筋コンクリート管",
+            "example": "The drainage line will use RCP with the specified diameter.",
+            "usageNote": "배수관 또는 우수관으로 사용하는 철근콘크리트 관을 말합니다."
+      },
+      {
+            "cat": "시공/현장",
+            "a": "RCBC",
+            "f": "Reinforced Concrete Box Culvert",
+            "k": "철근콘크리트 박스 암거",
+            "j": "鉄筋コンクリートボックスカルバート",
+            "example": "The RCBC layout should be checked against the drainage plan.",
+            "usageNote": "도로 또는 성토부 아래에 설치하는 사각형 철근콘크리트 배수구조물을 말합니다."
+      },
+      {
+            "cat": "시공/현장",
+            "a": "MSE Wall",
+            "f": "Mechanically Stabilized Earth Wall",
+            "k": "보강토 옹벽",
+            "j": "補強土擁壁",
+            "kAliases": [
+                  "기계식 보강토 옹벽"
+            ],
+            "example": "The MSE Wall design must consider the settlement of the foundation soil.",
+            "usageNote": "토사와 보강재를 함께 사용하여 안정성을 확보하는 옹벽 형식을 말합니다."
+      },
+      {
+            "cat": "시공/현장",
+            "a": "U-Ditch",
+            "f": "U-shaped Ditch",
+            "k": "U형 배수로",
+            "j": "U字側溝",
+            "kAliases": [
+                  "유형 배수로"
+            ],
+            "example": "The U-Ditch will be installed along the access road.",
+            "usageNote": "도로변이나 현장 배수를 위해 설치하는 U자 단면의 측구를 말합니다."
+      },
+      {
+            "cat": "환경/사회",
+            "a": "GRM",
+            "f": "Grievance Redress Mechanism",
+            "k": "민원 처리 메커니즘 / 고충처리 제도",
+            "j": "苦情処理メカニズム / 苦情処理制度",
+            "example": "The GRM should be explained to the affected communities before construction starts.",
+            "usageNote": "사업으로 영향을 받는 주민의 민원·고충을 접수하고 해결하는 절차를 말합니다."
+      },
+      {
+            "cat": "환경/사회",
+            "a": "CEMMAP",
+            "f": "Construction Environmental Management and Monitoring Action Plan",
+            "k": "시공 환경관리·모니터링 실행계획",
+            "j": "施工環境管理・モニタリング行動計画",
+            "example": "The contractor submitted the CEMMAP before commencing the major works.",
+            "usageNote": "시공 중 환경영향을 관리하고 점검하기 위한 구체적인 실행계획을 말합니다."
+      },
+      {
+            "cat": "환경/사회",
+            "a": "SPS",
+            "f": "Safeguard Policy Statement",
+            "k": "ADB 세이프가드 정책문서",
+            "j": "ADBセーフガード・ポリシー・ステートメント",
+            "example": "The resettlement measures should comply with the SPS requirements.",
+            "usageNote": "ADB의 환경·사회·이주 관련 세이프가드 요구사항을 언급할 때 사용합니다."
+      },
+      {
+            "cat": "환경/사회",
+            "a": "EMP",
+            "f": "Environmental Management Plan",
+            "k": "환경관리계획",
+            "j": "環境管理計画",
+            "example": "The EMP identifies the mitigation measures for construction impacts.",
+            "usageNote": "공사로 인한 환경영향을 줄이기 위한 관리조치와 책임을 정리한 계획입니다."
+      },
+      {
+            "cat": "행정/관리",
+            "a": "FAM",
+            "f": "Facility Administration Manual",
+            "k": "시설 관리 매뉴얼",
+            "j": "施設管理マニュアル",
+            "example": "The FAM should define the procedures for operating and maintaining the facility.",
+            "usageNote": "시설의 운영, 관리 및 유지보수 절차를 정리한 매뉴얼을 말합니다."
+      },
+      {
+            "cat": "계약/정산",
+            "a": "PII",
+            "f": "Professional Indemnity Insurance",
+            "k": "전문직 배상책임보험",
+            "j": "専門職業賠償責任保険",
+            "example": "The consultant must maintain valid PII throughout the contract period.",
+            "usageNote": "설계·감리·자문 등 전문업무의 과실로 발생할 수 있는 배상책임을 보장하는 보험입니다."
+      }
+];
+
+
+
+    // v9: Terms arranged by learning purpose.
+    // quiz: false means "glossary reference only" and excludes the term from quiz pools.
+    const glossarySeedTermsV9 = [
+      // 1) New quiz targets: project, contract, staffing, and QA/QC abbreviations.
+      {
+        cat: '프로젝트/조직', a: 'CP', f: 'Contract Package',
+        k: '계약 패키지 / 공구', j: '契約パッケージ / 工区',
+        fAliases: ['Contract Package 1', 'Contract Package 2', 'Contract Package 3', 'Contract Package 4', 'Contract Package 5', 'Contract Package 6', 'Contract Package 7'],
+        kAliases: ['계약 공구', '공구'],
+        example: 'CP1 and CP2 are managed under separate contract packages.',
+        usageNote: 'CP1, CP2처럼 패키지 또는 공구 번호와 함께 사용합니다.'
+      },
+      {
+        cat: '프로젝트/조직', a: 'RMC2', f: 'Roads Management Cluster 2',
+        k: '도로관리 클러스터 2', j: '道路管理クラスター2',
+        fAliases: ['Roads Management Cluster II'],
+        example: 'The progress billing was submitted to RMC2 for processing.',
+        usageNote: 'BCIB 관련 보고서·청구서 등의 DPWH 제출처 또는 내부 담당 조직으로 나타날 수 있습니다.'
+      },
+      {
+        cat: '프로젝트/조직', a: 'CPC', f: 'Chodai Philippines Corporation',
+        k: '장대 필리핀 법인', j: '長大フィリピン法人',
+        fAliases: ['Chodai Philippine Corporation'],
+        example: 'CPC will coordinate the local administrative arrangements.',
+        usageNote: '외부 공식 문서에는 법인등록상의 정확한 명칭을 원문으로 다시 확인하는 것이 안전합니다.'
+      },
+      {
+        cat: '세금/회계', a: 'CIT', f: 'Corporate Income Tax',
+        k: '법인소득세', j: '法人所得税',
+        aAliases: ['CTI'],
+        example: 'Please confirm whether CIT is included in the tax computation.',
+        usageNote: '기존 문서에 CTI로 잘못 표기된 경우가 있어 CTI를 입력해도 이 용어가 검색되도록 처리했습니다.'
+      },
+      {
+        cat: '행정/관리', a: 'R&R', f: 'Roles and Responsibilities',
+        k: '역할 및 책임', j: '役割と責任',
+        example: 'The R&R of the CSC and PMC should be clarified before implementation.',
+        usageNote: '조직도, 업무분장표 또는 책임 경계를 설명할 때 사용합니다.'
+      },
+      {
+        cat: '품질/안전', a: 'QCP', f: 'Quality Control Plan',
+        k: '품질관리계획서', j: '品質管理計画書',
+        example: 'The contractor shall submit the QCP before starting the relevant work.',
+        usageNote: '시공사 품질관리 절차, 검사 기준 및 책임을 정리한 제출 문서입니다.'
+      },
+      {
+        cat: '직함/인력', a: 'IKE', f: 'International Key Expert',
+        k: '국제 핵심전문가', j: '国際キーエキスパート',
+        example: 'The IKE replacement requires prior approval before mobilization.',
+        usageNote: 'BCIB 동원관리표에서 IKE3, IKE4 등 직책 그룹 코드와 함께 사용됩니다.'
+      },
+      {
+        cat: '직함/인력', a: 'IOE', f: 'International Non-Key Expert',
+        k: '국제 비핵심전문가', j: '国際ノンキーエキスパート',
+        fAliases: ['International Non Key Expert'],
+        example: 'The IOE13-1 mobilization was accepted by the client.',
+        usageNote: 'BCIB 동원관리표에서 IOE1, IOE13-1 등으로 표기되는 국제 비핵심전문가 그룹입니다.'
+      },
+      {
+        cat: '직함/인력', a: 'NOE', f: 'National Non-Key Expert',
+        k: '현지 비핵심전문가', j: '現地ノンキーエキスパート',
+        fAliases: ['National Non Key Expert'],
+        example: 'The NOE will support the site supervision activities.',
+        usageNote: '현지 인력 중 비핵심전문가 그룹을 나타내며, NOE1-1처럼 번호와 함께 사용됩니다.'
+      },
+      {
+        cat: '직함/인력', a: 'NS', f: 'National Support Staff',
+        k: '현지 지원인력', j: '現地支援要員',
+        fAliases: ['National Support Staff / National Specialist Staff'],
+        example: 'The NS staff will assist with document control and office administration.',
+        usageNote: 'BCIB 조직도에서는 NS1, NS3, NS5 등 현지 지원인력 코드로 사용됩니다. NSS와 같은 범주의 표기입니다.'
+      },
+      {
+        cat: '환경/사회', a: 'IEE', f: 'Initial Environmental Examination',
+        k: '초기 환경검토', j: '初期環境調査',
+        example: 'The IEE identifies the initial environmental impacts of the project.',
+        usageNote: '환경영향을 초기 단계에서 검토하는 문서 또는 절차를 말합니다.'
+      },
+      {
+        cat: '지역/행정', a: 'NCR', f: 'National Capital Region',
+        k: '필리핀 수도권', j: '首都圏',
+        kAliases: ['메트로 마닐라', 'Metro Manila'],
+        example: 'The meeting will be held at the NCR office in Metro Manila.',
+        usageNote: 'Non-Conformance Report와 같은 약자입니다. 문서의 문맥과 카테고리로 구분해야 합니다.'
+      },
+
+      // 2) User-provided terms recommended for this project glossary.
+      {
+        cat: '차량/행정', a: 'LTO', f: 'Land Transportation Office',
+        k: '육상교통청 / 육상교통국', j: '陸上交通局',
+        example: 'Please confirm the LTO registration status of the vehicle.',
+        usageNote: '차량 등록, 번호판 및 운전면허 등 필리핀 차량 행정 문맥에서 사용합니다.'
+      },
+      {
+        cat: '직함/인력', a: 'CV', f: 'Curriculum Vitae',
+        k: '이력서 / 경력기술서', j: '履歴書 / 職務経歴書',
+        example: 'Please submit the updated CV of the proposed replacement staff.',
+        usageNote: '인력 동원, 인력교체 승인 및 Key Personnel 제출 문서에서 자주 사용합니다.'
+      },
+      {
+        cat: '계약/정산', a: 'GSA', f: 'General Service Agreement',
+        k: '업무위탁 기본계약', j: '業務委託基本契約',
+        example: 'The scope and payment terms are defined in the GSA.',
+        usageNote: '외주 서비스의 업무범위, 금액 및 기본 조건을 정하는 계약 문서입니다.'
+      },
+      {
+        cat: '계약/정산', a: 'MBSF', f: 'Monthly Basic Service Fee',
+        k: '월 기본 서비스 수수료', j: '月額基本サービス料',
+        quiz: false,
+        example: 'The MBSF will be billed on a monthly basis.',
+        usageNote: '외주계약의 월별 기본 서비스 비용 또는 수수료를 나타내는 용어입니다. 용어집 참고용으로만 표시합니다.'
+      },
+      {
+        cat: '직함/인력', a: 'OPS', f: 'Outsource Project Staff',
+        k: '외주 프로젝트 인력', j: '外部委託プロジェクトスタッフ',
+        quiz: false,
+        example: 'The OPS will support document control work at the office.',
+        usageNote: '외부 계약을 통해 프로젝트에 투입된 지원 인력을 나타내는 내부 관리 표기입니다. 용어집 참고용으로만 표시합니다.'
+      },
+      {
+        cat: '차량/행정', a: 'OPD', f: 'Outsource Project Driver',
+        k: '외주 프로젝트 운전기사', j: '外部委託ドライバー',
+        quiz: false,
+        example: 'The OPD will be assigned to the core office vehicle.',
+        usageNote: '외주계약으로 투입되는 운전기사 관련 표기입니다. 용어집 참고용으로만 표시합니다.'
+      },
+
+      // 3) Glossary-only practical expressions and organization-chart abbreviations.
+      {
+        cat: '공정/관리', a: 'Look-ahead Schedule', f: 'Look-ahead Schedule',
+        k: '단기 예정공정표', j: '短期予定工程表', quiz: false,
+        aAliases: ['Look Ahead Schedule'],
+        example: 'Please update the two-week look-ahead schedule before the coordination meeting.',
+        usageNote: '가까운 기간의 세부 작업계획을 관리하는 공정표입니다.'
+      },
+      {
+        cat: '공정/관리', a: 'Interface Issue', f: 'Interface Issue',
+        k: '업무 접점 문제 / 공종 간 경계 문제', j: 'インターフェース課題', quiz: false,
+        example: 'The interface issue between the bridge works and utility relocation must be resolved.',
+        usageNote: '서로 다른 기관·공종·계약범위의 경계에서 발생하는 조정 문제를 말합니다.'
+      },
+      {
+        cat: '계약/관리', a: 'Scope Boundary', f: 'Scope Boundary',
+        k: '업무범위 경계', j: '業務範囲の境界', quiz: false,
+        example: 'Please clarify the scope boundary between the CSC and the PMC.',
+        usageNote: '각 조직 또는 계약 당사자의 업무범위가 어디까지인지 확인할 때 사용합니다.'
+      },
+      {
+        cat: '계약/관리', a: 'Out of Scope', f: 'Out of Scope',
+        k: '계약범위 외', j: '契約範囲外', quiz: false,
+        example: 'This request is currently considered out of scope under the contract.',
+        usageNote: '계약서 또는 과업지시서에 포함되지 않은 업무를 말합니다.'
+      },
+      {
+        cat: '기술기본', a: 'Bridge', f: 'Bridge',
+        k: '교량', j: '橋梁', quiz: false,
+        aAliases: ['Br.'],
+        example: 'The bridge alignment should be coordinated with the access road plan.',
+        usageNote: '조직도·도면에서 Br. Eng.처럼 축약 표기로 자주 보입니다.'
+      },
+      {
+        cat: '직함/인력', a: 'Engineer', f: 'Engineer',
+        k: '엔지니어 / 기술자', j: '技術者', quiz: false,
+        aAliases: ['Eng.'],
+        example: 'The bridge engineer will review the revised drawing.',
+        usageNote: '조직도와 직책명에서 Eng.로 많이 축약합니다.'
+      },
+      {
+        cat: '직함/인력', a: 'Coordinator', f: 'Coordinator',
+        k: '코디네이터 / 조정 담당자', j: 'コーディネーター', quiz: false,
+        aAliases: ['Coord.', 'Coordi.'],
+        example: 'The coordinator will arrange the meeting with the package team.',
+        usageNote: '일반적인 직책명입니다. Coordi.를 입력해도 Coord. 표기로 검색됩니다.'
+      },
+      {
+        cat: '직함/인력', a: 'Senior', f: 'Senior',
+        k: '선임', j: 'シニア', quiz: false,
+        aAliases: ['Snr.', 'Sr.'],
+        example: 'The senior engineer will provide the final technical comments.',
+        usageNote: '직책 앞에서 선임급을 나타낼 때 사용합니다.'
+      },
+      {
+        cat: '직함/인력', a: 'Supervisor / Supervision', f: 'Supervisor / Supervision',
+        k: '감독자 / 감리', j: '監督者 / 監理', quiz: false,
+        aAliases: ['Supv.', 'Sup.'],
+        example: 'The supervision team will conduct a site inspection tomorrow.',
+        usageNote: '문맥에 따라 개인 직책(Supervisor) 또는 업무(Supervision)를 뜻합니다.'
+      },
+      {
+        cat: '기술기본', a: 'Hydrology and Drainage', f: 'Hydrology and Drainage',
+        k: '수문 및 배수', j: '水文・排水', quiz: false,
+        aAliases: ['Hydro. & Drain.', 'Hydro.&Drain.'],
+        example: 'The hydrology and drainage team will review the drainage capacity.',
+        usageNote: '조직도 및 분야명에서 Hydro. & Drain.으로 축약해 표기합니다.'
+      },
+      {
+        cat: '기술기본', a: 'Environment', f: 'Environment',
+        k: '환경', j: '環境', quiz: false,
+        aAliases: ['Environ.'],
+        example: 'The environment specialist will review the monitoring report.',
+        usageNote: '조직도에서 Environ.으로 축약해 표기합니다.'
+      },
+      {
+        cat: '직함/인력', a: 'Specialist', f: 'Specialist',
+        k: '전문가', j: '専門家', quiz: false,
+        aAliases: ['Spcl.', 'Spec.'],
+        example: 'The specialist will provide comments on the submitted plan.',
+        usageNote: '조직도에서 Spcl. 또는 Spec.으로 축약해 표기할 수 있습니다.'
+      },
+      {
+        cat: '직함/인력', a: 'Inspector', f: 'Inspector',
+        k: '검사원', j: '検査員', quiz: false,
+        aAliases: ['Insp.'],
+        example: 'The inspector will witness the scheduled test.',
+        usageNote: '현장검사 역할을 나타낼 때 Insp.로 축약합니다.'
+      },
+      {
+        cat: '프로젝트/조직', a: 'Package', f: 'Package',
+        k: '패키지 / 공구', j: 'パッケージ / 工区', quiz: false,
+        aAliases: ['Pack.'],
+        example: 'The package team will submit the monthly progress report.',
+        usageNote: 'Contract Package를 줄여 Pack.으로 표기하는 경우가 있습니다.'
+      },
+      {
+        cat: '프로젝트/조직', a: 'Project', f: 'Project',
+        k: '프로젝트 / 사업', j: 'プロジェクト / 事業', quiz: false,
+        aAliases: ['Proj.'],
+        example: 'The project schedule will be updated after the meeting.',
+        usageNote: '도면과 조직도에서 Proj.로 줄여 쓰는 일반 표기입니다.'
+      }
+    ];
+
+    function applyV9SearchAliases() {
+      const addAliases = (abbreviation, aliases) => {
+        const item = masterData.find(entry => entry.a === abbreviation);
+        if (!item) return;
+        item.aAliases = [...new Set([...(item.aAliases || []), ...aliases])];
+      };
+      addAliases('Foundation', ['Fdn.', 'FDN.']);
+      addAliases('Structure', ['Str.', 'Super Str.', 'Super-Str.', 'Sub-Str.']);
+      addAliases('PIT', ['PTI']);
+    }
+
+    applyV9SearchAliases();
+
+    [...glossarySeedTerms, ...glossarySeedTermsV9].forEach(seed => {
+      const duplicate = masterData.some(item =>
+        String(item.a).toLowerCase() === String(seed.a).toLowerCase() &&
+        String(item.f).toLowerCase() === String(seed.f).toLowerCase()
+      );
+      if (!duplicate) masterData.push(seed);
+    });
+
+
+    function tuneMasterData() {
+      const tax = new Set(['TIN', 'PIT', 'VAT', 'EWT']);
+      const roles = new Set(['CRE', 'RE', 'DRE', 'DTL', 'TL', 'PC', 'NE', 'NSS']);
+      const socialOps = new Set(['GAD', 'O&M']);
+      const basicTech = new Set(['Foundation', 'Structure']);
+      const funding = new Set(['ADB', 'AIIB', 'JICA', 'KOICA', 'EDCF']);
+      const government = new Set(['DPWH', 'DENR', 'PNR', 'NHA', 'DOJ', 'RMC']);
+      const consultant = new Set(['CSC', 'PMC', 'ESDC']);
+      const bidding = new Set(['IFB', 'NOA', 'NTP']);
+      const contractDocs = new Set(['FIDIC', 'DED', 'BOQ', 'SOW', 'TOR', 'Contract Agreement', 'GC', 'PC', 'Addendum', 'Insurance Certificate', 'Performance Security', 'Advance Payment']);
+      const changesClaims = new Set(['VO', 'CO', 'EOT', 'LD', 'Claim', 'Dispute', 'IPC', 'MPR']);
+      const qualityDocs = new Set(['IFC', 'RFI', 'NCR', 'ITP', 'MS', 'Shop Drawing', 'MIR', 'WIR', 'Punch List', 'Site Instruction']);
+      const hseEnv = new Set(['PPE', 'HSE', 'QA/QC', 'EIA', 'ECC', 'CSHP', 'TBM']);
+      const scheduleAdmin = new Set(['Admin.', 'Comm.', 'Deliverables', 'Milestone', 'Man-month', 'S-Curve', 'Baseline Schedule', 'Master Schedule', 'Compliance', 'Interface', 'Overlap', 'Reporting Line', 'Staff Deployment Plan', 'Key Personnel']);
+
+      masterData.forEach(item => {
+        if (tax.has(item.a)) item.cat = '세금/회계';
+        else if (roles.has(item.a) && item.f !== 'Particular Conditions') item.cat = '직함/인력';
+        else if (socialOps.has(item.a)) item.cat = '사회/운영';
+        else if (basicTech.has(item.a)) item.cat = '기술기본';
+
+        if (funding.has(item.a)) item.group = 'funding_agencies';
+        else if (government.has(item.a)) item.group = 'government_agencies';
+        else if (consultant.has(item.a)) item.group = 'project_consultants';
+        else if (item.a === 'BCIB') item.group = 'project_identity';
+        else if (bidding.has(item.a)) item.group = 'bidding_notices';
+        else if (contractDocs.has(item.a) && item.f !== 'Project Coordinator') item.group = 'contract_documents';
+        else if (changesClaims.has(item.a)) item.group = 'claims_payments_changes';
+        else if (qualityDocs.has(item.a)) item.group = 'site_quality_documents';
+        else if (hseEnv.has(item.a)) item.group = 'hse_environment_quality';
+        else if (scheduleAdmin.has(item.a)) item.group = 'admin_schedule_management';
+        else if (tax.has(item.a)) item.group = 'tax_accounting';
+        else if (roles.has(item.a) && item.f !== 'Particular Conditions') item.group = 'project_roles_staffing';
+        else if (socialOps.has(item.a)) item.group = 'social_operations';
+        else if (basicTech.has(item.a)) item.group = 'basic_technical_terms';
+        else item.group = item.cat;
+      });
+    }
+
+    tuneMasterData();
+
+    const modeNames = {
+      mixed: '혼합',
+      choice: '4지선다',
+      typing: '주관식'
+    };
+
+    const questionTypeLabels = {
+      mcqMeaning: '4지선다: 의미 선택',
+      mcqFull: '사용 안 함: Full Form 선택',
+      typedFull: '입력형: Full Form',
+      typedKorean: '입력형: 한국어 의미'
+    };
+
+    const usageExamples = {
+      "BCIB": {
+            "sentence": "The BCIB Project will require close coordination among DPWH, CSC, and the contractors.",
+            "note": "프로젝트명 자체를 짧게 부를 때 사용합니다."
+      },
+      "DPWH": {
+            "sentence": "DPWH issued the official instruction to the contractor last week.",
+            "note": "필리핀 발주처나 정부기관을 가리킬 때 사용합니다."
+      },
+      "ADB": {
+            "sentence": "The report format should follow ADB requirements.",
+            "note": "재원기관 또는 가이드라인을 언급할 때 사용합니다."
+      },
+      "AIIB": {
+            "sentence": "AIIB comments must be reflected before the final submission.",
+            "note": "재원기관의 의견이나 요구사항을 말할 때 사용합니다."
+      },
+      "JICA": {
+            "sentence": "JICA guidelines were referred to during the design review.",
+            "note": "일본 ODA 또는 관련 기준을 설명할 때 사용합니다."
+      },
+      "KOICA": {
+            "sentence": "KOICA may request additional information on the project benefits.",
+            "note": "한국 국제협력 관련 기관을 언급할 때 사용합니다."
+      },
+      "EDCF": {
+            "sentence": "The EDCF loan conditions should be checked before procurement starts.",
+            "note": "한국 대외경제협력기금 관련 조건을 말할 때 사용합니다."
+      },
+      "DENR": {
+            "sentence": "The environmental documents must be submitted to DENR for review.",
+            "note": "환경 인허가나 환경 관련 정부기관을 말할 때 사용합니다."
+      },
+      "PNR": {
+            "sentence": "The alignment may have an interface with PNR facilities.",
+            "note": "철도 시설이나 기관과의 접점을 말할 때 사용합니다."
+      },
+      "NHA": {
+            "sentence": "NHA may be involved in resettlement housing coordination.",
+            "note": "이주·주거 관련 기관을 언급할 때 사용합니다."
+      },
+      "DOJ": {
+            "sentence": "The legal issue may need confirmation from DOJ.",
+            "note": "법률 검토나 정부 법무기관을 말할 때 사용합니다."
+      },
+      "RMC": {
+            "sentence": "The RMC office requested an update on the road management issue.",
+            "note": "도로 관리 관련 조직이나 클러스터를 말할 때 사용합니다."
+      },
+      "CSC": {
+            "sentence": "The CSC reviewed the contractor’s submission and returned comments.",
+            "note": "시공감리단 또는 감리 컨설턴트 역할을 말할 때 사용합니다."
+      },
+      "PMC": {
+            "sentence": "The PMC asked the CSC to update the monthly report.",
+            "note": "프로젝트 전체 관리·조정 컨설턴트를 말할 때 사용합니다."
+      },
+      "ESDC": {
+            "sentence": "The ESDC team provided design support during construction.",
+            "note": "시공 중 설계 지원 업무를 말할 때 사용합니다."
+      },
+      "FIDIC": {
+            "sentence": "The contract is generally administered based on FIDIC conditions.",
+            "note": "국제 표준 계약조건이나 계약 해석을 말할 때 사용합니다."
+      },
+      "DED": {
+            "sentence": "The DED drawings should be checked against the latest site conditions.",
+            "note": "상세설계 성과품이나 도면을 말할 때 사용합니다."
+      },
+      "IFB": {
+            "sentence": "The IFB was issued before the bidding process started.",
+            "note": "입찰공고 단계에서 사용합니다."
+      },
+      "NOA": {
+            "sentence": "The NOA was issued to the successful bidder.",
+            "note": "낙찰자에게 공식 통지할 때 사용합니다."
+      },
+      "NTP": {
+            "sentence": "The contractor cannot start the works before receiving the NTP.",
+            "note": "착수 지시 또는 업무 개시 기준일을 말할 때 사용합니다."
+      },
+      "BOQ": {
+            "sentence": "Please compare the quantity in the BOQ with the revised drawing.",
+            "note": "물량, 단가, 기성 계산을 확인할 때 사용합니다."
+      },
+      "VO": {
+            "sentence": "The contractor submitted a VO for the additional drainage works.",
+            "note": "설계변경이나 계약변경으로 금액·기간이 변할 때 사용합니다."
+      },
+      "CO": {
+            "sentence": "A CO may be required if the scope is changed.",
+            "note": "계약상 변경 지시를 말할 때 사용합니다."
+      },
+      "EOT": {
+            "sentence": "The contractor requested an EOT due to delayed site access.",
+            "note": "공기 연장 요청이나 승인 검토 시 사용합니다."
+      },
+      "LD": {
+            "sentence": "LD may apply if the contractor fails to complete the work on time.",
+            "note": "완공 지연에 따른 지체상금 문맥에서 사용합니다."
+      },
+      "Claim": {
+            "sentence": "The contractor submitted a claim for additional cost and time.",
+            "note": "추가 비용·공기 요청이 공식화될 때 사용합니다."
+      },
+      "Dispute": {
+            "sentence": "The matter may become a dispute if both parties cannot agree.",
+            "note": "양측이 합의하지 못한 계약상 분쟁을 말할 때 사용합니다."
+      },
+      "IPC": {
+            "sentence": "The IPC should be certified after the completed quantities are verified.",
+            "note": "기성 지급 또는 중간 지급 증명서 처리 시 사용합니다."
+      },
+      "MPR": {
+            "sentence": "The MPR must include progress photos and key issues.",
+            "note": "월간 공정 보고서 작성·제출 시 사용합니다."
+      },
+      "SOW": {
+            "sentence": "Please check whether this task is included in the SOW.",
+            "note": "업무범위 포함 여부를 확인할 때 사용합니다."
+      },
+      "TOR": {
+            "sentence": "The expert’s duties are defined in the TOR.",
+            "note": "과업지시서나 전문가 업무범위를 말할 때 사용합니다."
+      },
+      "Contract Agreement": {
+            "sentence": "The Contract Agreement was signed by both parties.",
+            "note": "공식 계약서 또는 계약 합의서를 말할 때 사용합니다."
+      },
+      "GC": {
+            "sentence": "The GC explains the general obligations of each party.",
+            "note": "계약의 일반조건을 말할 때 사용합니다."
+      },
+      "계약/정산|PC|Particular Conditions": {
+            "sentence": "The PC modifies several clauses in the General Conditions.",
+            "note": "계약 특수조건을 말합니다. Project Coordinator와 같은 약자라서 카테고리 확인이 필요합니다."
+      },
+      "Advance Payment": {
+            "sentence": "The contractor requested the advance payment after submitting the required guarantee.",
+            "note": "선금 지급 조건이나 보증서 제출을 말할 때 사용합니다."
+      },
+      "Performance Security": {
+            "sentence": "The performance security must remain valid during the required period.",
+            "note": "계약이행보증의 유효기간과 조건을 확인할 때 사용합니다."
+      },
+      "Addendum": {
+            "sentence": "The addendum clarified several points in the bidding documents.",
+            "note": "입찰서류나 계약서의 추가·수정 조항을 말할 때 사용합니다."
+      },
+      "Insurance Certificate": {
+            "sentence": "The insurance certificate should be submitted before mobilization.",
+            "note": "보험 가입 증빙서류를 확인할 때 사용합니다."
+      },
+      "IFC": {
+            "sentence": "Only the latest IFC drawings should be used for construction.",
+            "note": "시공에 사용할 수 있는 최종 발행 도면을 말할 때 사용합니다."
+      },
+      "RFI": {
+            "sentence": "The contractor raised an RFI to clarify the design detail.",
+            "note": "불명확한 사항을 공식 질의할 때 사용합니다."
+      },
+      "NCR": {
+            "sentence": "An NCR was issued because the work did not meet the specification.",
+            "note": "품질 기준 미달 또는 부적합 사항 보고 시 사용합니다."
+      },
+      "ITP": {
+            "sentence": "The ITP must be approved before the inspection starts.",
+            "note": "검사·시험 절차와 체크포인트를 정리한 문서입니다."
+      },
+      "MS": {
+            "sentence": "The contractor submitted the MS for the bored pile works.",
+            "note": "구체적인 시공 절차와 방법을 설명하는 문서입니다."
+      },
+      "PPE": {
+            "sentence": "All workers must wear proper PPE at the site.",
+            "note": "헬멧, 안전화, 조끼 등 개인보호구를 말할 때 사용합니다."
+      },
+      "HSE": {
+            "sentence": "HSE requirements should be explained during the site induction.",
+            "note": "보건·안전·환경 관리 전반을 말할 때 사용합니다."
+      },
+      "QA/QC": {
+            "sentence": "The QA/QC team checked the test results before approval.",
+            "note": "품질 보증과 품질 관리를 함께 말할 때 사용합니다."
+      },
+      "Shop Drawing": {
+            "sentence": "The shop drawing must be reviewed before fabrication starts.",
+            "note": "시공상세도 또는 제작도 검토 시 사용합니다."
+      },
+      "MIR": {
+            "sentence": "Please submit the MIR before using the materials on site.",
+            "note": "자재 반입·사용 전 검사 요청 시 사용합니다."
+      },
+      "WIR": {
+            "sentence": "The WIR should be submitted at least one day before the inspection.",
+            "note": "작업 검사 요청을 공식적으로 할 때 사용합니다."
+      },
+      "Punch List": {
+            "sentence": "The punch list must be closed before final acceptance.",
+            "note": "완료 전 남은 미비사항 목록을 말할 때 사용합니다."
+      },
+      "EIA": {
+            "sentence": "The EIA identifies possible impacts on the surrounding environment.",
+            "note": "환경영향을 평가하는 문서나 절차를 말합니다."
+      },
+      "ECC": {
+            "sentence": "The ECC must be secured before certain construction activities start.",
+            "note": "환경 관련 준수 증명 또는 인허가 문맥에서 사용합니다."
+      },
+      "CSHP": {
+            "sentence": "The CSHP should be approved before major site activities begin.",
+            "note": "건설 안전보건 프로그램 승인 문맥에서 사용합니다."
+      },
+      "TBM": {
+            "sentence": "The supervisor conducted a TBM before the morning work started.",
+            "note": "작업 전 짧은 안전 미팅을 말할 때 사용합니다."
+      },
+      "Site Instruction": {
+            "sentence": "The engineer issued a site instruction to correct the work method.",
+            "note": "현장에서 공식적으로 지시한 내용을 말할 때 사용합니다."
+      },
+      "Admin.": {
+            "sentence": "Please coordinate this matter with the admin. team.",
+            "note": "행정·총무 업무 담당을 짧게 말할 때 사용합니다."
+      },
+      "Comm.": {
+            "sentence": "All official comm. should be recorded in the letter log.",
+            "note": "공식 커뮤니케이션 또는 통신을 줄여서 말할 때 사용합니다."
+      },
+      "Deliverables": {
+            "sentence": "The consultant must submit all deliverables by the due date.",
+            "note": "보고서, 도면, 목록 등 제출해야 하는 산출물을 말합니다."
+      },
+      "Milestone": {
+            "sentence": "The next milestone is the completion of the foundation works.",
+            "note": "프로젝트의 중요한 단계나 기준일을 말합니다."
+      },
+      "Man-month": {
+            "sentence": "The proposal includes 12 man-months for the safety engineer.",
+            "note": "인력 투입량을 월 단위로 계산할 때 사용합니다."
+      },
+      "S-Curve": {
+            "sentence": "The S-Curve shows that the actual progress is behind the plan.",
+            "note": "계획 대비 실제 공정률을 시각적으로 볼 때 사용합니다."
+      },
+      "Baseline Schedule": {
+            "sentence": "The delay should be measured against the baseline schedule.",
+            "note": "승인된 기준 공정표와 비교할 때 사용합니다."
+      },
+      "Master Schedule": {
+            "sentence": "The master schedule shows the major activities for all packages.",
+            "note": "전체 주요 일정과 패키지별 큰 흐름을 볼 때 사용합니다."
+      },
+      "Compliance": {
+            "sentence": "Please confirm the contractor’s compliance with the specification.",
+            "note": "요구사항·규정·시방서 준수 여부를 말합니다."
+      },
+      "Interface": {
+            "sentence": "There is an interface issue between the bridge works and the utility relocation.",
+            "note": "서로 다른 업무·공종·기관 간 접점을 말합니다."
+      },
+      "Overlap": {
+            "sentence": "There may be an overlap between the CSC and PMC responsibilities.",
+            "note": "업무 범위가 중복되는 상황을 말합니다."
+      },
+      "Reporting Line": {
+            "sentence": "The reporting line should be clear before the staff are mobilized.",
+            "note": "누가 누구에게 보고하는지의 체계를 말합니다."
+      },
+      "Staff Deployment Plan": {
+            "sentence": "The staff deployment plan will be updated after DPWH approval.",
+            "note": "인력 투입 일정과 배치를 말합니다."
+      },
+      "Key Personnel": {
+            "sentence": "Any replacement of key personnel requires prior approval.",
+            "note": "계약상 핵심 인력을 말할 때 사용합니다."
+      },
+      "TIN": {
+            "sentence": "Please provide your TIN for tax registration.",
+            "note": "세무 등록이나 개인·회사 납세자번호 확인 시 사용합니다."
+      },
+      "PIT": {
+            "sentence": "PIT is deducted from the employee’s taxable income.",
+            "note": "개인소득세 계산이나 공제 문맥에서 사용합니다."
+      },
+      "VAT": {
+            "sentence": "Please check whether VAT is included in the invoice amount.",
+            "note": "인보이스 금액에 부가가치세 포함 여부를 확인할 때 사용합니다."
+      },
+      "EWT": {
+            "sentence": "EWT should be withheld according to the applicable tax rule.",
+            "note": "필리핀 원천징수세 처리 시 사용합니다."
+      },
+      "CRE": {
+            "sentence": "The CRE will coordinate directly with the contractor at the site.",
+            "note": "패키지 또는 현장 단위의 수석 상주 감리원을 말합니다."
+      },
+      "RE": {
+            "sentence": "The RE checked the work progress during the site visit.",
+            "note": "현장 상주 엔지니어를 말합니다."
+      },
+      "DRE": {
+            "sentence": "The DRE assisted the CRE in reviewing the contractor’s submission.",
+            "note": "부상주 감리원 또는 CRE 보조 역할을 말합니다."
+      },
+      "DTL": {
+            "sentence": "The DTL attended the coordination meeting on behalf of the team leader.",
+            "note": "부팀장 역할을 말합니다."
+      },
+      "TL": {
+            "sentence": "The TL gave final comments before the letter was issued.",
+            "note": "팀장 또는 프로젝트 책임자를 말합니다."
+      },
+      "기타|PC|Project Coordinator": {
+            "sentence": "The PC coordinated the schedule between the core team and the package team.",
+            "note": "프로젝트 코디네이터를 말합니다. Particular Conditions와 같은 약자라서 문맥 확인이 필요합니다."
+      },
+      "NE": {
+            "sentence": "The NE will support the local technical review.",
+            "note": "현지 또는 국내 전문가를 말할 때 사용합니다."
+      },
+      "NSS": {
+            "sentence": "The NSS will support document control and administrative work.",
+            "note": "현지 지원 직원을 말할 때 사용합니다."
+      },
+      "GAD": {
+            "sentence": "GAD activities should be reflected in the social safeguards report.",
+            "note": "젠더와 개발 관련 활동이나 보고 항목을 말합니다."
+      },
+      "O&M": {
+            "sentence": "O&M requirements should be considered during the design review.",
+            "note": "완공 후 운영과 유지보수 조건을 말할 때 사용합니다."
+      },
+      "Foundation": {
+            "sentence": "The foundation must be designed to support the bridge structure safely.",
+            "note": "교량이나 구조물의 하중을 지반에 전달하는 기초 부분을 말합니다."
+      },
+      "Structure": {
+            "sentence": "The structure should be inspected before the next construction stage.",
+            "note": "교량, 건물, 시설물 등 구조적 대상 전체를 말합니다."
+      }
+};
+
+    usageExamples["직함/인력|PC|Project Coordinator"] = {
+      sentence: "The PC coordinated the schedule between the core team and the package team.",
+      note: "프로젝트 코디네이터를 말합니다. Particular Conditions와 같은 약자라서 문맥 확인이 필요합니다."
+    };
+
+    const customDistractors = {
+      "CRE": {
+            "f": ["Deputy Resident Engineer", "Resident Engineer", "Deputy Team Leader", "Team Leader"],
+            "k": ["부상주 감리원", "상주 감리원", "부팀장", "팀장"]
+      },
+      "DRE": {
+            "f": ["Chief Resident Engineer", "Resident Engineer", "Deputy Team Leader", "Team Leader"],
+            "k": ["수석 상주 감리원", "상주 감리원", "부팀장", "팀장"]
+      },
+      "RE": {
+            "f": ["Chief Resident Engineer", "Deputy Resident Engineer", "Deputy Team Leader", "Team Leader"],
+            "k": ["수석 상주 감리원", "부상주 감리원", "부팀장", "팀장"]
+      },
+      "DTL": {
+            "f": ["Team Leader", "Chief Resident Engineer", "Deputy Resident Engineer", "Resident Engineer"],
+            "k": ["팀장", "수석 상주 감리원", "부상주 감리원", "상주 감리원"]
+      },
+      "TL": {
+            "f": ["Deputy Team Leader", "Chief Resident Engineer", "Deputy Resident Engineer", "Resident Engineer"],
+            "k": ["부팀장", "수석 상주 감리원", "부상주 감리원", "상주 감리원"]
+      },
+      "NSS": {
+            "f": ["National Expert", "Deputy Resident Engineer", "Project Coordinator", "Team Leader"],
+            "k": ["국내 전문가 / 현지 전문가", "부상주 감리원", "프로젝트 코디네이터", "팀장"]
+      },
+      "NE": {
+            "f": ["National Support Staff", "Deputy Resident Engineer", "Project Coordinator", "Team Leader"],
+            "k": ["현지 지원 직원", "부상주 감리원", "프로젝트 코디네이터", "팀장"]
+      },
+      "TIN": {
+            "f": ["Personal Income Tax", "Value Added Tax", "Expanded Withholding Tax"],
+            "k": ["개인소득세", "부가가치세", "확대 원천징수세"]
+      },
+      "PIT": {
+            "f": ["Tax Identification Number", "Value Added Tax", "Expanded Withholding Tax"],
+            "k": ["납세자번호", "부가가치세", "확대 원천징수세"]
+      },
+      "VAT": {
+            "f": ["Tax Identification Number", "Personal Income Tax", "Expanded Withholding Tax"],
+            "k": ["납세자번호", "개인소득세", "확대 원천징수세"]
+      },
+      "EWT": {
+            "f": ["Tax Identification Number", "Personal Income Tax", "Value Added Tax"],
+            "k": ["납세자번호", "개인소득세", "부가가치세"]
+      },
+      "Foundation": {
+            "k": [
+                  "구조물",
+                  "상부구조",
+                  "지반",
+                  "말뚝"
+            ]
+      },
+      "Structure": {
+            "k": [
+                  "기초",
+                  "상부구조",
+                  "가시설",
+                  "부대시설"
+            ]
+      },
+      "Claim": {
+            "k": [
+                  "분쟁",
+                  "공기 연장",
+                  "계약변경 지시",
+                  "지체상금"
+            ]
+      },
+      "Dispute": {
+            "k": [
+                  "클레임",
+                  "계약변경 지시",
+                  "중재",
+                  "공기 연장"
+            ]
+      },
+      "VO": {
+            "k": [
+                  "계약변경 지시",
+                  "공기 연장",
+                  "지체상금",
+                  "기성지급 증명서"
+            ]
+      },
+      "CO": {
+            "k": [
+                  "설계/계약변경 지시",
+                  "공기 연장",
+                  "입찰공고",
+                  "선금"
+            ]
+      },
+      "EOT": {
+            "k": [
+                  "지체상금",
+                  "계약변경 지시",
+                  "추가비용 또는 공기 요청",
+                  "기성지급 증명서"
+            ]
+      },
+      "LD": {
+            "k": [
+                  "공기 연장",
+                  "추가비용 또는 공기 요청",
+                  "분쟁",
+                  "계약변경 지시"
+            ]
+      },
+      "MIR": {
+            "k": [
+                  "작업 검사 요청",
+                  "검사 및 시험 계획서",
+                  "자재 승인 요청",
+                  "시공방법서"
+            ]
+      },
+      "WIR": {
+            "k": [
+                  "자재 검사 요청",
+                  "검사 및 시험 계획서",
+                  "현장지시",
+                  "부적합 보고서"
+            ]
+      },
+      "MS": {
+            "k": [
+                  "검사 및 시험 계획서",
+                  "시공상세도",
+                  "작업 검사 요청",
+                  "현장지시"
+            ]
+      },
+      "ITP": {
+            "k": [
+                  "시공방법서",
+                  "자재 검사 요청",
+                  "작업 검사 요청",
+                  "부적합 보고서"
+            ]
+      }
+};
+
+    const settings = {
+      category: '전체',
+      mode: 'mixed',
+      count: 20,
+      customPool: null
+    };
+
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let currentCorrect = false;
+    let wrongAttempts = 0;
+    const MAX_FREE_WRONG_ATTEMPTS = 2;
+    let sessionWrong = [];
+    let lastPool = [];
+
+    const LS_WRONG = 'bcib_quiz_wrong_notes_v6';
+
+    function byId(id) { return document.getElementById(id); }
+
+    const LS_CUSTOM_TERMS = 'bcib_glossary_custom_terms_v8'; // Keep v8 storage so existing user-added terms remain available in v9.
+    let customTermsLoaded = false;
+    let glossaryResults = [];
+    let glossarySelectedKey = null;
+
+    function cleanTermText(value) {
+      return String(value || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function sanitizeCustomTerm(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const item = {
+        cat: cleanTermText(raw.cat) || '사용자 추가',
+        a: cleanTermText(raw.a),
+        f: cleanTermText(raw.f),
+        k: cleanTermText(raw.k),
+        j: cleanTermText(raw.j),
+        example: cleanTermText(raw.example),
+        usageNote: cleanTermText(raw.usageNote)
+      };
+      if (!item.a || !item.f || !item.k || !item.j) return null;
+      if (Array.isArray(raw.aAliases)) item.aAliases = raw.aAliases.map(cleanTermText).filter(Boolean);
+      if (Array.isArray(raw.fAliases)) item.fAliases = raw.fAliases.map(cleanTermText).filter(Boolean);
+      if (Array.isArray(raw.kAliases)) item.kAliases = raw.kAliases.map(cleanTermText).filter(Boolean);
+      if (raw.quiz === false) item.quiz = false;
+      return item;
+    }
+
+    function getCustomTerms() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(LS_CUSTOM_TERMS) || '[]');
+        return Array.isArray(parsed) ? parsed.map(sanitizeCustomTerm).filter(Boolean) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCustomTerms(items) {
+      localStorage.setItem(LS_CUSTOM_TERMS, JSON.stringify(items.map(sanitizeCustomTerm).filter(Boolean)));
+    }
+
+    function sameTerm(item1, item2) {
+      return String(item1.a || '').toLowerCase() === String(item2.a || '').toLowerCase() &&
+        String(item1.f || '').toLowerCase() === String(item2.f || '').toLowerCase();
+    }
+
+    function loadCustomTerms() {
+      if (customTermsLoaded) return;
+      const saved = getCustomTerms();
+      saved.forEach(item => {
+        if (!masterData.some(existing => sameTerm(existing, item))) masterData.push(item);
+      });
+      tuneMasterData();
+      customTermsLoaded = true;
+    }
+
+    function isCustomTerm(item) {
+      return getCustomTerms().some(term => itemKey(term) === itemKey(item));
+    }
+
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function unique(arr) {
+      return [...new Set(arr.filter(v => v !== undefined && v !== null && String(v).trim() !== ''))];
+    }
+
+    function isQuizItem(item) {
+      return item && item.quiz !== false;
+    }
+
+    function getQuizTerms() {
+      return masterData.filter(isQuizItem);
+    }
+
+    function getCategories() {
+      return ['전체', ...unique(getQuizTerms().map(d => d.cat))];
+    }
+
+    function getWrongNotes() {
+      try { return JSON.parse(localStorage.getItem(LS_WRONG) || '[]'); }
+      catch (_) { return []; }
+    }
+
+    function saveWrongNotes(items) {
+      const map = new Map();
+      items.forEach(item => map.set(item.key || itemKey(item), item));
+      localStorage.setItem(LS_WRONG, JSON.stringify([...map.values()]));
+      updateStats();
+    }
+
+    function itemKey(item) {
+      return `${item.cat}|${item.a}|${item.f}`;
+    }
+
+    function noteMatchesItem(note, item) {
+      if (!note || !item) return false;
+      if (note.key) return note.key === itemKey(item);
+      return note.a === item.a && (!note.f || note.f === item.f) && (!note.cat || note.cat === item.cat);
+    }
+
+    function findMasterItem(note) {
+      if (!note) return null;
+      if (note.key) return masterData.find(d => itemKey(d) === note.key) || null;
+      return masterData.find(d => d.a === note.a && (!note.f || d.f === note.f) && (!note.cat || d.cat === note.cat)) || null;
+    }
+
+    function addWrong(item) {
+      const notes = getWrongNotes();
+      if (!notes.some(n => noteMatchesItem(n, item))) notes.push(minimalItem(item));
+      saveWrongNotes(notes);
+    }
+
+    function removeWrong(item) {
+      saveWrongNotes(getWrongNotes().filter(n => !noteMatchesItem(n, item)));
+    }
+
+    function minimalItem(item) {
+      const found = masterData.find(d => itemKey(d) === itemKey(item)) || item;
+      return { key: itemKey(found), a: found.a, cat: found.cat, f: found.f, k: found.k, j: found.j };
+    }
+
+    function init() {
+      loadCustomTerms();
+      renderCategoryGrid();
+      updateStats();
+      document.addEventListener('keydown', handleKeydown);
+    }
+
+    function renderCategoryGrid() {
+      const grid = byId('category-grid');
+      grid.innerHTML = '';
+      const quizTerms = getQuizTerms();
+      getCategories().forEach(cat => {
+        const count = cat === '전체' ? quizTerms.length : quizTerms.filter(d => d.cat === cat).length;
+        const btn = document.createElement('button');
+        btn.className = 'select-card' + (settings.category === cat ? ' active' : '');
+        btn.onclick = () => selectCategory(cat);
+        btn.innerHTML = `<strong>${cat}</strong><span>${count}개 용어에서 출제</span>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectCategory(cat) {
+      settings.category = cat;
+      settings.customPool = null;
+      renderCategoryGrid();
+    }
+
+    function selectMode(mode) {
+      settings.mode = mode;
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      updateStats();
+    }
+
+    function selectCount(count) {
+      settings.count = count;
+      document.querySelectorAll('[data-count]').forEach(b => b.classList.toggle('active', String(b.dataset.count) === String(count)));
+    }
+
+    function updateStats() {
+      byId('stat-total').textContent = masterData.length;
+      byId('stat-cats').textContent = getCategories().length - 1;
+      byId('stat-wrong').textContent = getWrongNotes().length;
+      byId('stat-mode').textContent = modeNames[settings.mode];
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      byId(id).classList.add('active');
+      updateStats();
+    }
+
+    function goHome() {
+      settings.customPool = null;
+      showScreen('home-screen');
+    }
+
+    function buildPool() {
+      if (settings.customPool) return settings.customPool.filter(isQuizItem);
+      const quizTerms = getQuizTerms();
+      if (settings.category === '전체') return [...quizTerms];
+      return quizTerms.filter(d => d.cat === settings.category);
+    }
+
+    function allowedTypes() {
+      if (settings.mode === 'choice') return ['mcqMeaning'];
+      if (settings.mode === 'typing') return ['typedFull', 'typedKorean'];
+      return ['mcqMeaning', 'typedFull', 'typedKorean'];
+    }
+
+    function isAbbreviationItem(item) {
+      const a = String(item.a || '').trim();
+      if (['Admin.', 'Comm.'].includes(a)) return true;
+      const upperLike = /^[A-Z0-9&/\.\-]+$/.test(a) && (a.match(/[A-Z]/g) || []).length >= 2;
+      return upperLike;
+    }
+
+    function hasFullFormQuestion(item) {
+      return isAbbreviationItem(item) && normalizeFull(item.a) !== normalizeFull(item.f);
+    }
+
+    function termLabel(item) {
+      return isAbbreviationItem(item) ? '약자' : '용어';
+    }
+
+    function escapeRegExp(value) {
+      return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function buildContextCloze(item) {
+      const usage = getUsageInfo(item);
+      const sentence = String(usage.sentence || '').trim();
+      if (!sentence) return '';
+
+      // 약자 또는 Full Form이 예문 안에 보일 경우, 그 부분만 빈칸으로 가린다.
+      // PC처럼 동일 약자가 여러 의미를 가질 때에도 itemKey 기반 예문을 먼저 가져온다.
+      const candidates = [
+        item.a,
+        ...(item.aAliases || []),
+        item.f,
+        ...(item.fAliases || [])
+      ].filter(Boolean).sort((a, b) => String(b).length - String(a).length);
+
+      for (const candidate of candidates) {
+        const escaped = escapeRegExp(candidate);
+        if (!escaped) continue;
+        const pattern = new RegExp(`(^|[^A-Za-z0-9])(${escaped})(?=$|[^A-Za-z0-9])`, 'i');
+        if (pattern.test(sentence)) {
+          return sentence.replace(pattern, (match, prefix) => `${prefix}____`);
+        }
+      }
+
+      // 대부분의 예문에는 약자가 직접 들어가지만, 그렇지 않은 경우에도
+      // 정답을 노출하지 않는 문맥 예문 자체는 보여 준다.
+      return sentence;
+    }
+
+    function renderQuestionContext(item) {
+      const box = byId('sub-question');
+      const cloze = buildContextCloze(item);
+      if (!cloze) {
+        box.className = 'sub-question';
+        box.innerHTML = '';
+        return;
+      }
+      box.className = 'sub-question context-example';
+      box.innerHTML = `<span class="context-label">문맥 예문 · 빈칸에 표시된 약자를 넣어 생각해 보세요.</span><span class="context-sentence">${escapeHtml(cloze)}</span>`;
+    }
+
+    function pickQuestionType(item, index) {
+      const types = allowedTypes();
+      const practicalTypes = types.filter(t => {
+        if ((t === 'typedFull' || t === 'mcqFull') && !hasFullFormQuestion(item)) return false;
+        return true;
+      });
+      const fallback = types.includes('typedKorean') ? ['typedKorean'] : ['mcqMeaning'];
+      const usable = practicalTypes.length ? practicalTypes : fallback;
+      return usable[index % usable.length];
+    }
+
+    function startQuiz() {
+      let pool = buildPool();
+      if (!pool.length) return;
+      lastPool = [...pool];
+      pool = shuffle(pool);
+      const count = settings.count === 'all' ? pool.length : Math.min(Number(settings.count), pool.length);
+      currentQuestions = pool.slice(0, count).map((item, idx) => ({ item, type: pickQuestionType(item, idx) }));
+      currentQuestions = shuffle(currentQuestions);
+      currentIndex = 0;
+      score = 0;
+      sessionWrong = [];
+      answered = false;
+      currentCorrect = false;
+      showScreen('quiz-screen');
+      loadQuestion();
+    }
+
+    function startWrongReview() {
+      const wrong = getWrongNotes();
+      if (!wrong.length) {
+        alert('저장된 오답이 없습니다. 먼저 퀴즈를 풀어 주세요.');
+        return;
+      }
+      const pool = wrong.map(findMasterItem).filter(Boolean);
+      settings.customPool = pool;
+      currentQuestions = shuffle(pool).map((item, idx) => ({ item, type: pickQuestionType(item, idx) }));
+      currentIndex = 0;
+      score = 0;
+      sessionWrong = [];
+      answered = false;
+      currentCorrect = false;
+      showScreen('quiz-screen');
+      loadQuestion();
+    }
+
+    function startSessionWrongReview() {
+      if (!sessionWrong.length) {
+        alert('이번 회차의 오답이 없습니다.');
+        return;
+      }
+      const pool = sessionWrong.map(findMasterItem).filter(Boolean);
+      settings.customPool = pool;
+      currentQuestions = shuffle(pool).map((item, idx) => ({ item, type: pickQuestionType(item, idx) }));
+      currentIndex = 0;
+      score = 0;
+      sessionWrong = [];
+      answered = false;
+      currentCorrect = false;
+      showScreen('quiz-screen');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      currentCorrect = false;
+      wrongAttempts = 0;
+      const q = currentQuestions[currentIndex];
+      const item = q.item;
+      byId('progress-text').textContent = `문제 ${currentIndex + 1} / ${currentQuestions.length}`;
+      byId('score-text').textContent = `정답 ${score}`;
+      byId('bar-fill').style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
+      byId('badge-category').textContent = item.cat;
+      byId('badge-type').textContent = questionTypeLabels[q.type];
+      byId('question-acronym').textContent = item.a;
+      byId('sub-question').className = 'sub-question';
+      byId('sub-question').innerHTML = '';
+      byId('feedback-panel').classList.remove('active');
+      byId('choice-area').innerHTML = '';
+      byId('choice-area').style.display = 'none';
+      byId('typing-area').classList.remove('active');
+      byId('typed-answer').value = '';
+      byId('typing-hint').textContent = '';
+      byId('typing-hint').className = 'hint';
+
+      if (q.type === 'mcqMeaning') {
+        byId('question-lead').textContent = `다음 ${termLabel(item)}의 한국어 의미를 고르세요.`;
+        renderChoices(item, 'k');
+      } else if (q.type === 'mcqFull') {
+        // v7: Full Form 4지선다는 이니셜만 보고 맞출 수 있어 실제 출제에서 제외한다.
+        // 혹시 저장된 오답/이전 상태 때문에 들어오면 입력형 Full Form으로 전환한다.
+        q.type = 'typedFull';
+        byId('badge-type').textContent = questionTypeLabels[q.type];
+        byId('question-lead').textContent = '다음 약자의 Full Form을 영어로 입력하세요.';
+        renderQuestionContext(item);
+        byId('typing-area').classList.add('active');
+        byId('typing-hint').textContent = '선택형이 아니라 직접 입력하세요. 대소문자, 하이픈, 슬래시, and/& 차이는 어느 정도 허용합니다.';
+        setTimeout(() => byId('typed-answer').focus(), 30);
+      } else if (q.type === 'typedFull') {
+        byId('question-lead').textContent = '다음 약자의 Full Form을 영어로 입력하세요.';
+        renderQuestionContext(item);
+        byId('typing-area').classList.add('active');
+        byId('typing-hint').textContent = '예: MS → Method Statement. 대소문자, 하이픈, 슬래시, and/& 차이는 어느 정도 허용합니다.';
+        setTimeout(() => byId('typed-answer').focus(), 30);
+      } else if (q.type === 'typedKorean') {
+        byId('question-lead').textContent = `다음 ${termLabel(item)}의 한국어 의미를 입력하세요.`;
+        // Full Form은 정답 확인 후 표시하되, 약자를 직접 드러내지 않는 빈칸 예문으로 문맥을 제공한다.
+        renderQuestionContext(item);
+        byId('typing-area').classList.add('active');
+        byId('typing-hint').textContent = 'Full Form은 채점 후 표시됩니다. 띄어쓰기는 크게 보지 않습니다. 예: 시공 방법서 / 시공방법서 모두 허용.';
+        setTimeout(() => byId('typed-answer').focus(), 30);
+      }
+    }
+
+    function renderChoices(item, field) {
+      byId('choice-area').style.display = 'grid';
+      const correct = item[field];
+      const custom = (customDistractors[itemKey(item)] && customDistractors[itemKey(item)][field]) ||
+        (customDistractors[item.a] && customDistractors[item.a][field]) || [];
+      const source = field === 'f' ? masterData.filter(hasFullFormQuestion) : masterData;
+      const sameGroup = source
+        .filter(d => itemKey(d) !== itemKey(item) && getChoiceGroup(d) === getChoiceGroup(item))
+        .map(d => d[field]);
+      const sameCategory = source
+        .filter(d => itemKey(d) !== itemKey(item) && d.cat === item.cat)
+        .map(d => d[field]);
+      const sameFieldPattern = field === 'f'
+        ? source.filter(d => itemKey(d) !== itemKey(item) && similarFullPattern(d.f, item.f)).map(d => d[field])
+        : [];
+      const allOther = source.filter(d => itemKey(d) !== itemKey(item)).map(d => d[field]);
+      const candidates = unique([
+        ...custom,
+        ...shuffle(sameGroup),
+        ...shuffle(sameCategory),
+        ...shuffle(sameFieldPattern),
+        ...shuffle(allOther)
+      ]).filter(v => v && v !== correct);
+      const options = shuffle(unique([correct, ...candidates.slice(0, 3)]));
+      byId('choice-area').innerHTML = '';
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.innerHTML = `<span class="num">${idx + 1}</span><span>${escapeHtml(opt)}</span>`;
+        btn.onclick = () => submitChoice(opt, correct, btn);
+        byId('choice-area').appendChild(btn);
+      });
+    }
+
+    function getChoiceGroup(item) {
+      return item.group || item.cat || 'general';
+    }
+
+    function similarFullPattern(a, b) {
+      const aw = normalizeFull(a).split(' ').filter(Boolean);
+      const bw = normalizeFull(b).split(' ').filter(Boolean);
+      if (!aw.length || !bw.length) return false;
+      if (aw.length === bw.length) return true;
+      const shared = aw.filter(w => bw.includes(w)).length;
+      return shared >= 1;
+    }
+
+    function submitChoice(selected, correct, clickedBtn) {
+      if (answered) return;
+      const q = currentQuestions[currentIndex];
+      const isOk = selected === correct;
+
+      if (!isOk) {
+        wrongAttempts++;
+        clickedBtn.classList.add('wrong');
+        clickedBtn.disabled = true;
+
+        if (wrongAttempts <= MAX_FREE_WRONG_ATTEMPTS) {
+          showAttemptHint(q.item, q.type, wrongAttempts, selected);
+          return;
+        }
+      }
+
+      answered = true;
+      currentCorrect = isOk;
+      if (isOk) {
+        score++;
+        removeWrong(q.item);
+      } else {
+        addWrong(q.item);
+        addSessionWrong(q.item);
+      }
+      document.querySelectorAll('.answer-btn').forEach(btn => {
+        const text = btn.innerText.replace(/^\s*[1-4]\s*/, '').trim();
+        btn.disabled = true;
+        if (text === correct) btn.classList.add('correct');
+      });
+      if (!isOk) clickedBtn.classList.add('wrong');
+      showFeedback(isOk, selected);
+    }
+
+    function submitTypedAnswer() {
+      if (answered) return;
+      const q = currentQuestions[currentIndex];
+      const item = q.item;
+      const raw = byId('typed-answer').value.trim();
+      const isOk = q.type === 'typedFull' ? isFullCorrect(raw, item) : isKoreanCorrect(raw, item);
+
+      if (!isOk) {
+        wrongAttempts++;
+        if (wrongAttempts <= MAX_FREE_WRONG_ATTEMPTS) {
+          showAttemptHint(item, q.type, wrongAttempts, raw || '(미입력)');
+          byId('typed-answer').select();
+          return;
+        }
+      }
+
+      answered = true;
+      currentCorrect = isOk;
+      if (isOk) {
+        score++;
+        removeWrong(item);
+      } else {
+        addWrong(item);
+        addSessionWrong(item);
+      }
+      byId('typed-answer').disabled = true;
+      showFeedback(isOk, raw || '(미입력)');
+    }
+
+    function showAttemptHint(item, type, attempt, userAnswer) {
+      const remaining = Math.max(0, MAX_FREE_WRONG_ATTEMPTS - attempt);
+      const box = byId('typing-hint');
+      box.className = 'hint warning';
+      box.innerHTML = `<span class="hint-title">오답입니다. 아직 틀린 것으로 처리하지 않았습니다. (${attempt}/${MAX_FREE_WRONG_ATTEMPTS})</span>${buildHintText(item, type, attempt)}<br><span>남은 힌트 기회: ${remaining}회</span>`;
+      byId('feedback-panel').classList.remove('active');
+    }
+
+    function buildHintText(item, type, attempt) {
+      if (type === 'typedFull' || type === 'mcqFull') {
+        return attempt === 1 ? buildFullHint1(item) : buildFullHint2(item);
+      }
+      return attempt === 1 ? buildKoreanHint1(item) : buildKoreanHint2(item);
+    }
+
+    function fullWords(item) {
+      return normalizeFull(item.f).split(' ').filter(Boolean);
+    }
+
+    function buildFullHint1(item) {
+      const usage = getUsageInfo(item);
+      return `힌트 1: 철자를 알려주는 힌트가 아니라, 사용 문맥을 먼저 확인하세요.<br>문맥: ${escapeHtml(usage.note)}`;
+    }
+
+    function buildFullHint2(item) {
+      const words = fullWords(item);
+      if (!words.length) return '힌트 2: Full Form을 다시 확인해 보세요.';
+      return `힌트 2: Full Form은 ${words.length}개 단어입니다. 철자 패턴은 ${escapeHtml(maskFullFormPattern(words))} 입니다.`;
+    }
+
+    function buildKoreanHint1(item) {
+      return `힌트 1: Full Form은 아직 표시하지 않습니다.<br>문맥: ${escapeHtml(categoryContextHint(item.cat))}`;
+    }
+
+    function buildKoreanHint2(item) {
+      const compact = normalizeKorean(item.k);
+      const len = [...compact].length;
+      return `힌트 2: 한국어 의미는 ${len}글자 정도입니다. 정답 일부는 “${escapeHtml(maskKorean(item.k))}” 입니다.`;
+    }
+
+    function maskFullFormPattern(words) {
+      return words.map(word => {
+        if (!word) return '';
+        const lower = word.toLowerCase();
+        if (['and', 'of', 'for', 'to', 'the', 'during'].includes(lower)) return lower;
+        const first = word.charAt(0).toUpperCase();
+        const rest = '_'.repeat(Math.max(1, word.length - 1));
+        return first + rest;
+      }).join(' ');
+    }
+
+    function categoryContextHint(cat) {
+      const hints = {
+        '기관/은행': '기관명, 발주처, 재원기관, 프로젝트 관계 조직을 구분하는 문제입니다.',
+        '계약/정산': '계약서, 입찰, 기성, 클레임, 공기·금액 변경과 관련된 용어입니다.',
+        '시공/현장': '현장 제출서류, 검사, 안전, 품질, 환경관리와 관련된 용어입니다.',
+        '행정/관리': '보고, 일정, 인력투입, 업무 조정, 관리 체계와 관련된 용어입니다.',
+        '세금/회계': '세금 번호, 소득세, 부가가치세, 원천징수세처럼 회계 처리에서 쓰는 항목입니다.',
+        '직함/인력': '현장 감리 조직, 팀장, 코디네이터, 현지 전문가·지원직원 구분과 관련된 항목입니다.',
+        '사회/운영': '사회적 요구사항, 개발, 운영·유지관리와 관련된 항목입니다.',
+        '기술기본': '구조물이나 기초처럼 기본 기술용어를 구분하는 항목입니다.',
+        '기타': '프로젝트 문서에서 보조적으로 쓰는 항목입니다.'
+      };
+      return hints[cat] || '프로젝트 문서와 회의에서 사용하는 용어입니다.';
+    }
+
+    function maskKorean(text) {
+      const compact = normalizeKorean(text);
+      const chars = [...compact];
+      if (chars.length <= 2) return chars[0] ? chars[0] + '_' : '_';
+      const keep = Math.min(2, Math.max(1, Math.floor(chars.length / 3)));
+      return chars.slice(0, keep).join('') + '_'.repeat(Math.max(1, chars.length - keep));
+    }
+
+    function capitalizeWord(word) {
+      return String(word || '').charAt(0).toUpperCase() + String(word || '').slice(1);
+    }
+
+    function addSessionWrong(item) {
+      if (!sessionWrong.some(w => noteMatchesItem(w, item))) sessionWrong.push(minimalItem(item));
+    }
+
+    function showFeedback(isOk, userAnswer) {
+      const q = currentQuestions[currentIndex];
+      const item = q.item;
+      const head = byId('feedback-head');
+      head.className = 'feedback-head ' + (isOk ? 'ok' : 'no');
+      byId('feedback-title').textContent = isOk ? '정답입니다.' : '오답입니다.';
+      byId('feedback-small').textContent = isOk ? (wrongAttempts ? `힌트 ${wrongAttempts}회 후 정답입니다.` : '오답노트에서 제거됩니다.') : '3번째 오답이므로 오답노트에 저장됩니다.';
+      byId('info-a').textContent = item.a;
+      byId('info-f').textContent = item.f;
+      byId('info-k').textContent = item.k;
+      byId('info-j').textContent = item.j;
+      const usage = getUsageInfo(item);
+      byId('info-ex').textContent = usage.sentence;
+      byId('info-use').textContent = usage.note;
+      byId('info-your').textContent = userAnswer;
+      byId('your-answer-row').style.display = userAnswer ? 'grid' : 'none';
+      byId('feedback-panel').classList.add('active');
+      byId('score-text').textContent = `정답 ${score}`;
+      updateStats();
+      setTimeout(() => {
+        const nextBtn = document.querySelector('.feedback-actions .primary-btn');
+        if (nextBtn) nextBtn.focus();
+      }, 50);
+    }
+
+    function nextQuestion() {
+      const q = currentQuestions[currentIndex];
+      if (q && (q.type === 'typedFull' || q.type === 'typedKorean')) {
+        byId('typed-answer').disabled = false;
+      }
+      currentIndex++;
+      if (currentIndex >= currentQuestions.length) showResult();
+      else loadQuestion();
+    }
+
+    function markCurrentForReview() {
+      const q = currentQuestions[currentIndex];
+      if (!q) return;
+      addWrong(q.item);
+      alert(`${q.item.a}를 오답노트에 저장했습니다.`);
+    }
+
+    function showResult() {
+      byId('bar-fill').style.width = '100%';
+      showScreen('result-screen');
+      const total = currentQuestions.length || 1;
+      const pct = Math.round((score / total) * 100);
+      byId('result-score-big').textContent = `${pct}%`;
+      byId('result-summary').innerHTML = `총 <b>${total}</b>문제 중 <b>${score}</b>문제 정답입니다.<br>저장된 전체 오답: <b>${getWrongNotes().length}</b>개`;
+      renderSessionWrongList();
+    }
+
+    function finishQuizEarly() {
+      if (!currentQuestions.length) return;
+      showResult();
+    }
+
+    function renderSessionWrongList() {
+      const box = byId('session-wrong-list');
+      if (!sessionWrong.length) {
+        box.innerHTML = '<div class="empty">이번 회차 오답이 없습니다.</div>';
+        return;
+      }
+      box.innerHTML = sessionWrong.map(renderTermRow).join('');
+    }
+
+    // Compatibility aliases for links created in earlier versions of the app.
+    function showStudyList() {
+      showGlossary();
+    }
+
+    function renderStudyList() {
+      renderGlossary();
+    }
+
+    function startQuizFromStudyFilter() {
+      const rows = glossaryResults.filter(isQuizItem);
+      if (!rows.length) {
+        alert('검색 결과 중 퀴즈 대상 용어가 없습니다. 용어집 전용 표현은 검색과 참고용으로만 표시됩니다.');
+        return;
+      }
+      settings.customPool = rows;
+      startQuiz();
+    }
+
+    function clearWrongNotes() {
+      if (!confirm('저장된 오답 기록을 모두 삭제할까요?')) return;
+      localStorage.removeItem(LS_WRONG);
+      updateStats();
+      alert('오답 기록을 삭제했습니다.');
+    }
+
+    function getUsageInfo(item) {
+      if (item.example || item.usageNote) {
+        return {
+          sentence: item.example || `Please check the ${item.a} before the next meeting.`,
+          note: item.usageNote || '업무 문서, 회의, 메일에서 해당 항목을 짧게 언급할 때 사용할 수 있습니다.'
+        };
+      }
+      return usageExamples[itemKey(item)] || usageExamples[item.a] || {
+        sentence: `Please check the ${item.a} before the next meeting.`,
+        note: '업무 문서, 회의, 메일에서 해당 항목을 짧게 언급할 때 사용할 수 있습니다.'
+      };
+    }
+
+    function normalizeGlossaryText(value) {
+      return String(value || '').toLowerCase().trim();
+    }
+
+    function compactAcronym(value) {
+      return String(value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    function isSubsequence(query, target) {
+      let at = 0;
+      for (const char of query) {
+        at = target.indexOf(char, at);
+        if (at < 0) return false;
+        at += 1;
+      }
+      return true;
+    }
+
+    function getGlossaryScore(item, query) {
+      const q = normalizeGlossaryText(query);
+      if (!q) return 1;
+      const qAcronym = compactAcronym(q);
+      const a = normalizeGlossaryText(item.a);
+      const abbreviationFields = [item.a, ...(item.aAliases || [])];
+      const fields = [...abbreviationFields, item.f, item.k, item.j, ...(item.fAliases || []), ...(item.kAliases || [])];
+      const hay = fields.map(normalizeGlossaryText).join(' ');
+      let score = 0;
+
+      if (a === q) score = Math.max(score, 100000);
+      if ((item.aAliases || []).some(alias => normalizeGlossaryText(alias) === q)) score = Math.max(score, 99000);
+      if (normalizeGlossaryText(item.f) === q) score = Math.max(score, 80000);
+      if (normalizeGlossaryText(item.k) === q || normalizeGlossaryText(item.j) === q) score = Math.max(score, 78000);
+
+      if (qAcronym) {
+        abbreviationFields.forEach((field, index) => {
+          const acronym = compactAcronym(field);
+          if (!acronym) return;
+          const baseScore = index === 0 ? 30000 : 28500;
+          if (acronym.startsWith(qAcronym)) score = Math.max(score, baseScore - acronym.length);
+          else if (acronym.includes(qAcronym)) score = Math.max(score, 22000 - acronym.indexOf(qAcronym));
+          else if (qAcronym.length >= 2 && isSubsequence(qAcronym, acronym)) score = Math.max(score, 12000 - (acronym.length - qAcronym.length));
+        });
+      }
+
+      if (hay.includes(q)) {
+        const starts = fields.some(field => normalizeGlossaryText(field).startsWith(q));
+        score = Math.max(score, starts ? 16000 : 9000);
+      }
+      return score;
+    }
+
+    function getGlossaryMatches(query) {
+      const q = cleanTermText(query);
+      return masterData
+        .map(item => ({ item, score: getGlossaryScore(item, q) }))
+        .filter(row => row.score > 0)
+        .sort((left, right) => right.score - left.score || String(left.item.a).localeCompare(String(right.item.a)))
+        .map(row => row.item);
+    }
+
+    function showGlossary() {
+      settings.customPool = null;
+      glossarySelectedKey = null;
+      showScreen('glossary-screen');
+      const input = byId('glossary-query');
+      if (input) {
+        input.value = '';
+        renderGlossary();
+        setTimeout(() => input.focus(), 30);
+      }
+    }
+
+    function renderGlossary() {
+      const input = byId('glossary-query');
+      const suggestions = byId('glossary-suggestions');
+      const detail = byId('glossary-detail');
+      if (!input || !suggestions || !detail) return;
+
+      const query = cleanTermText(input.value);
+      glossaryResults = getGlossaryMatches(query);
+
+      const exactAcronym = compactAcronym(query);
+      const exact = exactAcronym
+        ? glossaryResults.find(item => compactAcronym(item.a) === exactAcronym)
+        : null;
+
+      if (exact) glossarySelectedKey = itemKey(exact);
+      const selected = glossaryResults.find(item => itemKey(item) === glossarySelectedKey) || null;
+      if (!selected && !exact) glossarySelectedKey = null;
+
+      const totalText = query
+        ? `${glossaryResults.length}개 검색 결과`
+        : `전체 ${glossaryResults.length}개 용어`;
+      byId('glossary-count').textContent = totalText;
+
+      suggestions.innerHTML = glossaryResults.length
+        ? glossaryResults.map((item, index) => {
+            const isActive = selected && itemKey(item) === itemKey(selected);
+            return `
+              <button class="glossary-candidate${isActive ? ' active' : ''}" onclick="selectGlossaryItem(${index})">
+                <span class="glossary-candidate-top">
+                  <span class="glossary-candidate-a">${escapeHtml(item.a)}</span>
+                  <span class="glossary-candidate-cat">${escapeHtml(item.cat)}</span>
+                </span>
+                <span class="glossary-candidate-f">${escapeHtml(item.f)}</span>
+                <span class="glossary-candidate-k">${escapeHtml(item.k)}</span>
+              </button>`;
+          }).join('')
+        : '<div class="empty">검색 결과가 없습니다.<br>새 용어 추가에서 직접 등록할 수 있습니다.</div>';
+
+      detail.innerHTML = selected
+        ? renderGlossaryDetail(selected)
+        : `<div class="glossary-detail-empty">${
+            query
+              ? '왼쪽의 후보를 선택하면<br>Full Form, 한·일 해석, 예문이 표시됩니다.'
+              : '검색어를 입력하거나<br>왼쪽 목록에서 용어를 선택하세요.'
+          }</div>`;
+    }
+
+    function selectGlossaryItem(index) {
+      const item = glossaryResults[index];
+      if (!item) return;
+      glossarySelectedKey = itemKey(item);
+      renderGlossary();
+    }
+
+    function renderGlossaryDetail(item) {
+      const info = getUsageInfo(item);
+      const customAction = isCustomTerm(item)
+        ? `<button class="danger-btn" onclick="deleteCustomGlossaryTerm()">내가 추가한 용어 삭제</button>`
+        : '';
+      const aliasRow = (item.aAliases && item.aAliases.length)
+        ? `<div class="glossary-data-row"><div class="glossary-data-key">SEARCH ALIASES</div><div class="glossary-data-value">${escapeHtml(item.aAliases.join(' · '))}</div></div>`
+        : '';
+      const scopeClass = item.quiz === false ? 'glossary-scope reference' : 'glossary-scope';
+      const scopeLabel = item.quiz === false ? '용어집 전용' : '퀴즈 대상';
+      return `
+        <div class="glossary-term-head">
+          <div><h2 class="glossary-term-a">${escapeHtml(item.a)}</h2></div>
+          <div class="glossary-term-tags">
+            <span class="${scopeClass}">${scopeLabel}</span>
+            <span class="glossary-term-category">${escapeHtml(item.cat)}</span>
+          </div>
+        </div>
+        <div class="glossary-data">
+          ${aliasRow}
+          <div class="glossary-data-row">
+            <div class="glossary-data-key">FULL FORM</div>
+            <div class="glossary-data-value">${escapeHtml(item.f)}</div>
+          </div>
+          <div class="glossary-data-row">
+            <div class="glossary-data-key">KOREAN</div>
+            <div class="glossary-data-value">${escapeHtml(item.k)}</div>
+          </div>
+          <div class="glossary-data-row">
+            <div class="glossary-data-key">JAPANESE</div>
+            <div class="glossary-data-value">${escapeHtml(item.j)}</div>
+          </div>
+        </div>
+        <div class="glossary-example">
+          <div class="glossary-example-label">WORKPLACE EXAMPLE</div>
+          <div class="glossary-example-text">${escapeHtml(info.sentence)}</div>
+        </div>
+        <div class="glossary-note"><b>사용 상황:</b> ${escapeHtml(info.note)}</div>
+        <div class="glossary-actions">
+          <button class="manager-secondary" onclick="copyGlossaryTerm()">용어 정보 복사</button>
+          ${customAction}
+        </div>`;
+    }
+
+    function getSelectedGlossaryItem() {
+      return masterData.find(item => itemKey(item) === glossarySelectedKey) || null;
+    }
+
+    function copyGlossaryTerm() {
+      const item = getSelectedGlossaryItem();
+      if (!item) return;
+      const info = getUsageInfo(item);
+      const content = [
+        `${item.a} — ${item.f}`,
+        `KR: ${item.k}`,
+        `JP: ${item.j}`,
+        `Example: ${info.sentence}`,
+        `Note: ${info.note}`
+      ].join('\n');
+
+      const done = () => alert(`${item.a} 용어 정보를 복사했습니다.`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(content).then(done).catch(() => window.prompt('아래 내용을 복사하세요.', content));
+      } else {
+        window.prompt('아래 내용을 복사하세요.', content);
+      }
+    }
+
+    function clearGlossaryForm() {
+      ['new-term-a', 'new-term-f', 'new-term-k', 'new-term-j', 'new-term-example', 'new-term-note'].forEach(id => {
+        const field = byId(id);
+        if (field) field.value = '';
+      });
+      const cat = byId('new-term-cat');
+      if (cat) cat.value = '사용자 추가';
+    }
+
+    function saveGlossaryTerm() {
+      const item = sanitizeCustomTerm({
+        a: byId('new-term-a').value,
+        cat: byId('new-term-cat').value,
+        f: byId('new-term-f').value,
+        k: byId('new-term-k').value,
+        j: byId('new-term-j').value,
+        example: byId('new-term-example').value,
+        usageNote: byId('new-term-note').value
+      });
+
+      if (!item) {
+        alert('약자/용어, Full Form, 한국어 의미, 일본어 의미를 모두 입력하세요.');
+        return;
+      }
+      if (masterData.some(existing => sameTerm(existing, item))) {
+        alert('같은 약자와 Full Form이 이미 용어집에 있습니다.');
+        return;
+      }
+
+      const saved = getCustomTerms();
+      saved.push(item);
+      saveCustomTerms(saved);
+      masterData.push(item);
+      tuneMasterData();
+      renderCategoryGrid();
+      updateStats();
+      clearGlossaryForm();
+      glossarySelectedKey = itemKey(item);
+      byId('glossary-query').value = item.a;
+      renderGlossary();
+      alert(`${item.a}를 용어집에 저장했습니다.`);
+    }
+
+    function deleteCustomGlossaryTerm() {
+      const item = getSelectedGlossaryItem();
+      if (!item || !isCustomTerm(item)) return;
+      if (!confirm(`${item.a}를 내 추가 용어에서 삭제할까요?`)) return;
+
+      saveCustomTerms(getCustomTerms().filter(term => itemKey(term) !== itemKey(item)));
+      const index = masterData.findIndex(term => itemKey(term) === itemKey(item));
+      if (index >= 0) masterData.splice(index, 1);
+      glossarySelectedKey = null;
+      renderCategoryGrid();
+      updateStats();
+      renderGlossary();
+    }
+
+    function exportCustomTerms() {
+      const terms = getCustomTerms();
+      if (!terms.length) {
+        alert('내가 추가한 용어가 아직 없습니다.');
+        return;
+      }
+      const payload = {
+        app: 'BCIB Project Glossary',
+        version: 9,
+        exportedAt: new Date().toISOString(),
+        terms
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'BCIB_Glossary_Custom_Terms.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function importCustomTerms(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const incoming = Array.isArray(parsed) ? parsed : parsed.terms;
+          if (!Array.isArray(incoming)) throw new Error('invalid');
+          const valid = incoming.map(sanitizeCustomTerm).filter(Boolean);
+          if (!valid.length) throw new Error('empty');
+
+          const saved = getCustomTerms();
+          let added = 0;
+          valid.forEach(item => {
+            if (!masterData.some(existing => sameTerm(existing, item))) {
+              saved.push(item);
+              masterData.push(item);
+              added += 1;
+            }
+          });
+          saveCustomTerms(saved);
+          tuneMasterData();
+          renderCategoryGrid();
+          updateStats();
+          renderGlossary();
+          alert(added ? `${added}개 용어를 불러왔습니다.` : '새로 추가할 용어가 없습니다.');
+        } catch (_) {
+          alert('불러오기에 실패했습니다. 이 앱에서 내보낸 JSON 파일인지 확인하세요.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function renderTermRow(item) {
+      return `
+        <div class="term-row">
+          <div class="term-top"><span class="term-a">${escapeHtml(item.a)}</span><span class="term-cat">${escapeHtml(item.cat)}</span></div>
+          <div class="term-f">${escapeHtml(item.f)}</div>
+          <div class="term-kj">KR: ${escapeHtml(item.k)}<br>JP: ${escapeHtml(item.j)}</div>
+        </div>`;
+    }
+
+    function normalizeFull(text) {
+      return String(text || '')
+        .toLowerCase()
+        .normalize('NFKD')
+        .replace(/&/g, ' and ')
+        .replace(/[–—-]/g, ' ')
+        .replace(/[\/.,()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function compactFull(text) {
+      return normalizeFull(text).replace(/\b(and|of|the|for|to|during)\b/g, '').replace(/\s+/g, '');
+    }
+
+    function normalizeKorean(text) {
+      return String(text || '')
+        .normalize('NFKC')
+        .replace(/[\s·・\/.,()\-–—]/g, '')
+        .replace(/및/g, '')
+        .replace(/또는/g, '')
+        .trim();
+    }
+
+    function isFullCorrect(user, item) {
+      const answers = unique([item.f, ...(item.fAliases || [])]);
+      const u1 = normalizeFull(user);
+      const u2 = compactFull(user);
+      return answers.some(ans => normalizeFull(ans) === u1 || compactFull(ans) === u2);
+    }
+
+    function isKoreanCorrect(user, item) {
+      const answers = unique([item.k, ...(item.kAliases || [])]);
+      const u = normalizeKorean(user);
+      return answers.some(ans => normalizeKorean(ans) === u);
+    }
+
+    function handleKeydown(e) {
+      if (!byId('quiz-screen').classList.contains('active')) return;
+      if (e.key >= '1' && e.key <= '4' && !answered) {
+        const btns = [...document.querySelectorAll('.answer-btn')];
+        const btn = btns[Number(e.key) - 1];
+        if (btn) btn.click();
+      }
+      if (e.key === 'Enter') {
+        if (!answered && byId('typing-area').classList.contains('active')) submitTypedAnswer();
+        else if (answered) nextQuestion();
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    init();
+  </script>
+</body>
+</html>
